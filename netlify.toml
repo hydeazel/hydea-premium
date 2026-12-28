@@ -1,3 +1,3 @@
 [build]
   publish = "hydea"
-  functions = "hydea/netlify/functions"
+  functions = "netlify/functions"
