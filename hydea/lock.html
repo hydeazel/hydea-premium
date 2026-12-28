@@ -33,9 +33,7 @@
       padding: 20px;
     }
 
-    /* =========================================
-       BACKGROUND TEMA PERSONA 3 (DIAGONAL + GLOW)
-       ========================================= */
+    /* Background Tema Persona 3 */
     .p3-bg {
       position: fixed;
       inset: 0;
@@ -47,7 +45,6 @@
       overflow: hidden;
     }
 
-    /* Garis diagonal khas P3 Reload */
     .p3-bg::before {
       content: "";
       position: absolute;
@@ -62,7 +59,6 @@
       animation: p3-drift 22s linear infinite;
     }
 
-    /* Garis scanline halus */
     .p3-bg::after {
       content: "";
       position: absolute;
@@ -82,7 +78,7 @@
       to { transform: translateY(120px); }
     }
 
-    /* Flash transisi saat unlock */
+    /* Flash saat berhasil unlock */
     .p3-flash {
       position: fixed;
       inset: 0;
@@ -94,9 +90,7 @@
     }
     .p3-flash.is-on { opacity: 0.9; }
 
-    /* =========================================
-       LAYAR INTRO GIF FULLSCREEN
-       ========================================= */
+    /* Intro GIF Fullscreen */
     .intro-screen {
       position: fixed;
       inset: 0;
@@ -144,9 +138,7 @@
 
     .intro-screen.is-done .intro-skip { display: none; }
 
-    /* =========================================
-       PANEL PASSWORD TEMA PERSONA 3
-       ========================================= */
+    /* Panel Password Tema Persona 3 */
     .lock-wrap {
       position: relative;
       z-index: 5;
@@ -163,7 +155,6 @@
       transform: translateX(0);
     }
 
-    /* Kicker atas khas Dark Hour */
     .p3-kicker {
       display: inline-flex;
       align-items: center;
@@ -189,7 +180,6 @@
       transform: skewX(10deg);
     }
 
-    /* Kotak utama diagonal */
     .lock-card {
       position: relative;
       background: rgba(3, 14, 43, 0.88);
@@ -204,7 +194,6 @@
       -webkit-backdrop-filter: blur(8px);
     }
 
-    /* Luruskan isi teks di dalam kartu miring */
     .lock-card-inner {
       transform: skewX(4deg);
       text-align: center;
@@ -292,6 +281,11 @@
       box-shadow: 2px 2px 0 var(--hydea-yellow);
     }
 
+    .lock-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
     .lock-error {
       min-height: 18px;
       margin-top: 14px;
@@ -345,9 +339,9 @@
   <script>
     (function () {
       const SITE_KEY = 'hydea_site_unlocked';
-      const SITE_PW = 'vl9Qx-mP2v-K7z!';
+      const CHECK_PW_URL = 'https://heartfelt-canyon-22b9.codehooks.io/check-pw';
 
-      // Sesuaikan dengan durasi asli GIF kamu dalam milidetik (misal 4000 = 4 detik)
+      // Sesuaikan dengan durasi asli GIF kamu dalam milidetik (contoh: 4000 = 4 detik)
       const INTRO_DURATION_MS = 4000;
 
       const params = new URLSearchParams(window.location.search);
@@ -371,25 +365,48 @@
         setTimeout(function () { pwInput.focus(); }, 450);
       }
 
-      // Jalankan sesuai durasi GIF
       const timer = setTimeout(showPassword, INTRO_DURATION_MS);
 
-      // Tombol skip manual kalau mau langsung masuk
       introSkip.addEventListener('click', function () {
         clearTimeout(timer);
         showPassword();
       });
 
-      function unlock() {
-        if (pwInput.value === SITE_PW) {
-          localStorage.setItem(SITE_KEY, '1');
-          p3Flash.classList.add('is-on');
-          setTimeout(function () {
-            window.location.replace(nextUrl);
-          }, 260);
-        } else {
-          pwError.textContent = 'ACCESS DENIED — PASSWORD SALAH';
+      async function unlock() {
+        const val = pwInput.value.trim();
+        if (!val) {
+          pwError.textContent = 'MASUKKAN PASSWORD TERLEBIH DAHULU';
           pwInput.focus();
+          return;
+        }
+
+        pwBtn.disabled = true;
+        pwBtn.textContent = 'CHECKING...';
+        pwError.textContent = '';
+
+        try {
+          const res = await fetch(CHECK_PW_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: val })
+          });
+          const data = await res.json();
+
+          if (res.ok && data.ok) {
+            localStorage.setItem(SITE_KEY, '1');
+            p3Flash.classList.add('is-on');
+            setTimeout(function () {
+              window.location.replace(nextUrl);
+            }, 260);
+          } else {
+            pwError.textContent = 'ACCESS DENIED — PASSWORD SALAH';
+            pwInput.focus();
+          }
+        } catch (err) {
+          pwError.textContent = 'ERROR — GAGAL TERHUBUNG KE SERVER';
+        } finally {
+          pwBtn.disabled = false;
+          pwBtn.textContent = 'Unlock';
         }
       }
 
