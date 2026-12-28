@@ -33,7 +33,6 @@
       padding: 20px;
     }
 
-    /* Background Tema Persona 3 */
     .p3-bg {
       position: fixed;
       inset: 0;
@@ -78,7 +77,6 @@
       to { transform: translateY(120px); }
     }
 
-    /* Flash saat berhasil unlock */
     .p3-flash {
       position: fixed;
       inset: 0;
@@ -90,7 +88,6 @@
     }
     .p3-flash.is-on { opacity: 0.9; }
 
-    /* Intro GIF Fullscreen */
     .intro-screen {
       position: fixed;
       inset: 0;
@@ -138,7 +135,6 @@
 
     .intro-screen.is-done .intro-skip { display: none; }
 
-    /* Panel Password Tema Persona 3 */
     .lock-wrap {
       position: relative;
       z-index: 5;
@@ -286,6 +282,30 @@
       cursor: wait;
     }
 
+    .getkey-btn {
+      display: block;
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px 18px;
+      background: transparent;
+      color: var(--hydea-yellow);
+      border: 1.5px solid var(--hydea-yellow);
+      font-family: 'Oswald', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-align: center;
+      transform: skewX(-6deg);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .getkey-btn:hover {
+      background: var(--hydea-yellow);
+      color: var(--p3-navy);
+    }
+
     .lock-error {
       min-height: 18px;
       margin-top: 14px;
@@ -325,11 +345,12 @@
     <div class="lock-card">
       <div class="lock-card-inner">
         <div class="lock-brand">hydea<br>last of <em>kitty</em></div>
-        <p class="lock-text">Masukkan password untuk membuka akses katalog.</p>
+        <p class="lock-text">Masukkan password atau key sementara untuk membuka akses.</p>
         <div class="lock-input-wrap">
-          <input type="password" class="lock-input" id="pwInput" placeholder="PASSWORD" autocomplete="off" />
+          <input type="password" class="lock-input" id="pwInput" placeholder="PASSWORD / KEY" autocomplete="off" />
         </div>
         <button type="button" class="lock-btn" id="pwBtn">Unlock</button>
+        <a href="/.netlify/functions/generate-key" target="_blank" rel="noopener noreferrer" class="getkey-btn">Get Key</a>
         <div class="lock-error" id="pwError"></div>
       </div>
     </div>
@@ -339,9 +360,7 @@
   <script>
     (function () {
       const SITE_KEY = 'hydea_site_unlocked';
-      const CHECK_PW_URL = 'https://heartfelt-canyon-22b9.codehooks.io/check-pw';
-
-      // Sesuaikan dengan durasi asli GIF kamu dalam milidetik (contoh: 4000 = 4 detik)
+      const CHECK_PW_URL = '/.netlify/functions/check-pw';
       const INTRO_DURATION_MS = 4000;
 
       const params = new URLSearchParams(window.location.search);
@@ -399,7 +418,7 @@
               window.location.replace(nextUrl);
             }, 260);
           } else {
-            pwError.textContent = 'ACCESS DENIED — PASSWORD SALAH';
+            pwError.textContent = data.error ? data.error.toUpperCase() : 'ACCESS DENIED — KEY SALAH';
             pwInput.focus();
           }
         } catch (err) {
