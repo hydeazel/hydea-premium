@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>
+  if (localStorage.getItem('hydea_site_unlocked') !== '1') {
+    var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+    window.location.replace('lock.html?next=' + next);
+  }
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cari Game — hydea last of kitty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <div class="site-gate" id="siteGate">
+    <div class="site-gate-inner">
+      <div class="site-gate-brand">hydea<br>last of <em>kitty</em></div>
+      <p class="site-gate-text">Situs ini dilindungi password. Masukkan password untuk melanjutkan.</p>
+      <input type="password" class="site-gate-input" id="sitePwInput" placeholder="Masukkan password..." autocomplete="off" />
+      <button type="button" class="site-gate-btn" id="sitePwBtn">Buka</button>
+      <div class="site-gate-error" id="sitePwError"></div>
+    </div>
+  </div>
+
+  <div class="hermes-shell">
+    <header class="hermes-topbar">
+      <a href="index.html" class="icon-btn" aria-label="Kembali ke Home">
+        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+      </a>
+      <a href="index.html" class="hermes-brand">hydea<br>last of <em>kitty</em></a>
+      <div class="topbar-actions">
+        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Channel Resmi">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+        </a>
+      </div>
+    </header>
+
+    <main class="hermes-main">
+      <section class="search-hero">
+        <div class="search-kicker">PENCARIAN HYDEA</div>
+        <h1>Mau main apa hari ini?</h1>
+        <p>Cari judul game atau jelajahi genre yang kamu suka.</p>
+      </section>
+
+      <div class="search-box-wrap">
+        <svg class="search-box-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <input type="text" id="searchInput" class="search-input-lg" placeholder="Cari game, genre, atau kata kunci..." autocomplete="off" />
+        <button type="button" id="searchGoBtn" class="search-go-btn" aria-label="Cari">
+          <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="13 6 19 12 13 18"></polyline></svg>
+        </button>
+      </div>
+
+      <div class="chip-row" id="genreRow">
+        <span class="chip-label">Jelajahi:</span>
+      </div>
+
+      <div id="recentWrap" style="display:none;">
+        <div class="recent-head">
+          <span>Terakhir dicari</span>
+          <button type="button" class="recent-clear" id="clearRecentBtn">Hapus</button>
+        </div>
+        <div class="recent-list" id="recentList"></div>
+      </div>
+
+      <div class="filter-sort-row">
+        <button type="button" class="filter-toggle-btn" id="tlFilterBtn">Filter: Semua</button>
+        <select id="sortSelect" class="sort-select" aria-label="Urutkan">
+          <option value="newest">Terbaru</option>
+          <option value="az">Judul A-Z</option>
+          <option value="za">Judul Z-A</option>
+        </select>
+      </div>
+
+      <section class="hermes-section">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title" id="resultHeading">Semua Game</h2>
+            <p class="section-sub" id="resultCount">Memuat...</p>
+          </div>
+        </div>
+        <div class="card-grid" id="resultGrid"></div>
+      </section>
+    </main>
+
+    <footer class="hermes-footer">&copy; 2026 hydea last of kitty</footer>
+  </div>
+
+  <script>
+    (function () {
+      const SITE_KEY = 'hydea_site_unlocked';
+      const SITE_PW = 'vl9Qx-mP2v-K7z!';
+      const RECENT_KEY = 'hydea_recent_search';
+
+      const gate = document.getElementById('siteGate');
+      const pwInput = document.getElementById('sitePwInput');
+      const pwBtn = document.getElementById('sitePwBtn');
+      const pwError = document.getElementById('sitePwError');
+
+      if (localStorage.getItem(SITE_KEY) === '1') gate.classList.add('is-hidden');
+
+      function tryUnlock() {
+        if (pwInput.value === SITE_PW) {
+          localStorage.setItem(SITE_KEY, '1');
+          gate.classList.add('is-hidden');
+          pwError.textContent = '';
+        } else {
+          pwError.textContent = 'Password salah.';
+          pwInput.focus();
+        }
+      }
+      pwBtn.addEventListener('click', tryUnlock);
+      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('dragstart', e => e.preventDefault());
+
+      const params = new URLSearchParams(window.location.search);
+      let allGames = [];
+      let activeTag = 'ALL';
+      let tlOnly = params.get('tl') === '1';
+
+      const searchInput = document.getElementById('searchInput');
+      const searchGoBtn = document.getElementById('searchGoBtn');
+      const genreRow = document.getElementById('genreRow');
+      const recentWrap = document.getElementById('recentWrap');
+      const recentList = document.getElementById('recentList');
+      const clearRecentBtn = document.getElementById('clearRecentBtn');
+      const tlFilterBtn = document.getElementById('tlFilterBtn');
+      const sortSelect = document.getElementById('sortSelect');
+      const resultHeading = document.getElementById('resultHeading');
+      const resultCount = document.getElementById('resultCount');
+      const resultGrid = document.getElementById('resultGrid');
+
+      function updateTlBtn() {
+        tlFilterBtn.classList.toggle('is-active', tlOnly);
+        tlFilterBtn.textContent = tlOnly ? 'Filter: TL Indonesia' : 'Filter: Semua';
+      }
+      updateTlBtn();
+
+      tlFilterBtn.addEventListener('click', function () {
+        tlOnly = !tlOnly;
+        updateTlBtn();
+        renderResults();
+      });
+
+      function getRecent() {
+        try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
+        catch { return []; }
+      }
+
+      function saveRecent(q) {
+        const clean = q.trim();
+        if (!clean) return;
+        let arr = getRecent().filter(item => item.toLowerCase() !== clean.toLowerCase());
+        arr.unshift(clean);
+        localStorage.setItem(RECENT_KEY, JSON.stringify(arr.slice(0, 6)));
+        renderRecent();
+      }
+
+      function renderRecent() {
+        const arr = getRecent();
+        if (arr.length === 0) {
+          recentWrap.style.display = 'none';
+          return;
+        }
+        recentWrap.style.display = 'block';
+        recentList.innerHTML = arr.map(item =>
+          `<button type="button" class="chip-btn" data-q="${item}">${item}</button>`
+        ).join('');
+        recentList.querySelectorAll('.chip-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            searchInput.value = btn.dataset.q;
+            renderResults();
+          });
+        });
+      }
+
+      clearRecentBtn.addEventListener('click', () => {
+        localStorage.removeItem(RECENT_KEY);
+        renderRecent();
+      });
+
+      function buildGenres(games) {
+        const tagSet = new Set();
+        games.forEach(g => (g.tags || []).forEach(t => tagSet.add(t)));
+        const tags = ['ALL', ...Array.from(tagSet).sort()];
+
+        const label = document.createElement('span');
+        label.className = 'chip-label';
+        label.textContent = 'Jelajahi:';
+        genreRow.innerHTML = '';
+        genreRow.appendChild(label);
+
+        tags.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'chip-btn' + (t === activeTag ? ' is-active' : '');
+          btn.textContent = t === 'ALL' ? 'Semua' : t;
+          btn.addEventListener('click', () => {
+            activeTag = t;
+            genreRow.querySelectorAll('.chip-btn').forEach(b => b.classList.remove('is-active'));
+            btn.classList.add('is-active');
+            renderResults();
+          });
+          genreRow.appendChild(btn);
+        });
+      }
+
+      function renderResults() {
+        const q = searchInput.value.trim().toLowerCase();
+        const sort = sortSelect.value;
+
+        let list = allGames.filter(g => {
+          if (tlOnly && !g.tl) return false;
+          if (activeTag !== 'ALL' && !(g.tags || []).includes(activeTag)) return false;
+          if (!q) return true;
+          return `${g.title || ''} ${g.meta || ''} ${g.about || ''}`.toLowerCase().includes(q);
+        });
+
+        if (sort === 'newest') list = list.slice().reverse();
+        if (sort === 'az') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+        if (sort === 'za') list.sort((a, b) => (b.title || '').localeCompare(a.title || ''));
+
+        resultHeading.textContent = q ? `Hasil untuk "${searchInput.value.trim()}"` : (tlOnly ? 'Game TL Indonesia' : 'Semua Game');
+        resultCount.textContent = `${list.length} game ditemukan`;
+
+        if (list.length === 0) {
+          resultGrid.innerHTML = `<div class="card-empty">Tidak ada game yang cocok.</div>`;
+          return;
+        }
+
+        resultGrid.innerHTML = list.map(g => `
+          <a href="game.html?code=${encodeURIComponent(g.code)}" class="card-item">
+            <div class="card-watermark">HYDEA LAST OF KITTY</div>
+            <div class="card-cover-wrap">
+              ${g.tl ? '<span class="card-tl-badge">TL Indonesia</span>' : ''}
+              <img src="${g.cover}" alt="${g.title}" class="card-cover" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">${g.title}</div>
+              <div class="card-meta">${g.meta || ''}</div>
+            </div>
+          </a>
+        `).join('');
+      }
+
+      searchInput.addEventListener('input', renderResults);
+      searchInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') saveRecent(searchInput.value);
+      });
+      searchGoBtn.addEventListener('click', () => {
+        saveRecent(searchInput.value);
+        renderResults();
+      });
+      sortSelect.addEventListener('change', renderResults);
+
+      renderRecent();
+
+      fetch('games.json')
+        .then(r => r.json())
+        .then(data => {
+          allGames = Array.isArray(data) ? data : [];
+          buildGenres(allGames);
+          renderResults();
+        })
+        .catch(() => {
+          resultGrid.innerHTML = `<div class="card-empty">Gagal memuat games.json.</div>`;
+        });
+    })();
+  </script>
+</body>
+</html>

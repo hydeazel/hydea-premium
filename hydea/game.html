@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <script>
+  if (localStorage.getItem('hydea_site_unlocked') !== '1') {
+    var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+    window.location.replace('lock.html?next=' + next);
+  }
+</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Game — hydea last of kitty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+
+  <div class="site-gate is-hidden" id="siteGate">
+    <div class="site-gate-inner">
+      <div class="site-gate-brand">hydea<br>last of <em>kitty</em></div>
+      <p class="site-gate-text">Situs ini dilindungi password. Masukkan password untuk melanjutkan.</p>
+      <input type="password" class="site-gate-input" id="sitePwInput" placeholder="Masukkan password..." autocomplete="off" />
+      <button type="button" class="site-gate-btn" id="sitePwBtn">Buka</button>
+      <div class="site-gate-error" id="sitePwError"></div>
+    </div>
+  </div>
+
+  <div class="agegate" id="ageGate">
+    <div class="agegate-inner">
+      <div class="agegate-brand">hydea<br>last of <em>kitty</em></div>
+      <p class="agegate-text">
+        SITUS INI MENGANDUNG KONTEN DEWASA.<br />
+        KAMU HARUS BERUSIA 18+ UNTUK MELANJUTKAN.
+      </p>
+      <div class="agegate-btns">
+        <button type="button" class="agegate-btn ok" id="ageOk">OK</button>
+        <button type="button" class="agegate-btn cancel" id="ageCancel">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="game-page">
+    <a href="index.html" class="game-back">← Katalog</a>
+
+    <div class="game-container" id="gameContainer">
+      <div class="game-code-badge">
+        <span class="game-code-dot"></span>
+        <span id="gameCodeText">MEMUAT...</span>
+      </div>
+
+      <div id="gameTlWrap"></div>
+
+      <div class="game-cover-box" oncontextmenu="return false;">
+        <div class="game-watermark">HYDEA LAST OF KITTY</div>
+        <img id="gameCover" src="" alt="" class="game-cover" />
+      </div>
+
+      <h1 class="game-title" id="gameTitle">Memuat...</h1>
+      <div class="game-meta" id="gameMeta"></div>
+
+      <div id="gamePwWrap"></div>
+      <div class="game-links" id="gameLinks"></div>
+
+      <button type="button" class="btn-secondary" id="aboutBtn">About Game</button>
+
+      <nav class="game-bottom-nav">
+        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="game-bottom-item">Saluran Resmi</a>
+        <a href="https://youtube.com/shorts/ffDz8Ny_WS4?si=saoiK-9pvM3xG_rD" target="_blank" rel="noopener noreferrer" class="game-bottom-item">Tutorial Download</a>
+      </nav>
+    </div>
+
+    <footer class="hermes-footer">&copy; 2026 hydea last of kitty</footer>
+  </main>
+
+  <div class="modal" id="aboutModal" aria-hidden="true">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+      <h3 id="modalTitle"></h3>
+      <p id="modalAbout"></p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const SITE_KEY = 'hydea_site_unlocked';
+      const SITE_PW = 'vl9Qx-mP2v-K7z!';
+
+      const siteGate = document.getElementById('siteGate');
+      const ageGate = document.getElementById('ageGate');
+      const pwInput = document.getElementById('sitePwInput');
+      const pwBtn = document.getElementById('sitePwBtn');
+      const pwError = document.getElementById('sitePwError');
+
+      if (localStorage.getItem(SITE_KEY) !== '1') {
+        siteGate.classList.remove('is-hidden');
+        ageGate.classList.add('is-hidden');
+      }
+
+      function tryUnlock() {
+        if (pwInput.value === SITE_PW) {
+          localStorage.setItem(SITE_KEY, '1');
+          siteGate.classList.add('is-hidden');
+          ageGate.classList.remove('is-hidden');
+          pwError.textContent = '';
+        } else {
+          pwError.textContent = 'Password salah.';
+          pwInput.focus();
+        }
+      }
+
+      pwBtn.addEventListener('click', tryUnlock);
+      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+      document.getElementById('ageOk').addEventListener('click', () => {
+        ageGate.classList.add('is-hidden');
+      });
+
+      document.getElementById('ageCancel').addEventListener('click', () => {
+        window.location.href = 'https://www.google.com/';
+      });
+
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('dragstart', e => e.preventDefault());
+      document.addEventListener('selectstart', e => {
+        if (e.target.tagName !== 'INPUT' && e.target.tagName !== 'TEXTAREA' && !e.target.closest('.modal-card p')) {
+          e.preventDefault();
+        }
+      });
+
+      const aboutModal = document.getElementById('aboutModal');
+      const aboutBtn = document.getElementById('aboutBtn');
+      const modalClose = document.getElementById('modalClose');
+
+      function closeModal() {
+        aboutModal.classList.remove('is-open');
+        aboutModal.setAttribute('aria-hidden', 'true');
+      }
+
+      aboutBtn.addEventListener('click', () => {
+        aboutModal.classList.add('is-open');
+        aboutModal.setAttribute('aria-hidden', 'false');
+      });
+      modalClose.addEventListener('click', closeModal);
+      aboutModal.addEventListener('click', e => { if (e.target === aboutModal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      const params = new URLSearchParams(window.location.search);
+      const qCode = (params.get('code') || '').toLowerCase();
+      const qSlug = (params.get('slug') || '').toLowerCase();
+
+      fetch('games.json')
+        .then(r => r.json())
+        .then(list => {
+          const game = list.find(g =>
+            (qCode && (g.code || '').toLowerCase() === qCode) ||
+            (qSlug && (g.slug || '').toLowerCase() === qSlug)
+          );
+
+          if (!game) {
+            document.getElementById('gameCodeText').textContent = 'NOT FOUND';
+            document.getElementById('gameTitle').textContent = 'Game tidak ditemukan';
+            document.getElementById('gameMeta').textContent = 'Periksa kembali kode atau kembali ke katalog.';
+            aboutBtn.style.display = 'none';
+            return;
+          }
+
+          document.title = `${game.title} — hydea last of kitty`;
+          document.getElementById('gameCodeText').textContent = (game.code || '').toUpperCase();
+          document.getElementById('gameTitle').textContent = game.title;
+          document.getElementById('gameMeta').textContent = game.meta || '';
+          document.getElementById('gameCover').src = game.cover;
+          document.getElementById('gameCover').alt = game.title;
+          document.getElementById('modalTitle').textContent = game.title;
+          document.getElementById('modalAbout').textContent = game.about || 'Belum ada deskripsi untuk game ini.';
+
+          if (game.tl) {
+            document.getElementById('gameTlWrap').innerHTML = `<span class="game-tl-pill">TL Indonesia</span>`;
+          }
+
+          if (game.pw) {
+            const pwWrap = document.getElementById('gamePwWrap');
+            pwWrap.innerHTML = `
+              <div class="game-pw-box" id="pwCopyBox" title="Klik untuk menyalin password">
+                <span class="game-pw-label">PW : </span>
+                <span class="game-pw-value" id="pwCopyVal">${game.pw}</span>
+              </div>
+            `;
+            document.getElementById('pwCopyBox').addEventListener('click', function () {
+              navigator.clipboard.writeText(game.pw).then(() => {
+                const valEl = document.getElementById('pwCopyVal');
+                valEl.textContent = 'Copied!';
+                setTimeout(() => { valEl.textContent = game.pw; }, 1200);
+              });
+            });
+          }
+
+          const linksWrap = document.getElementById('gameLinks');
+          if (Array.isArray(game.links) && game.links.length > 0) {
+            linksWrap.innerHTML = game.links.map(item => `
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>${item.label} →</span>
+              </a>
+            `).join('');
+          } else if (game.link) {
+            linksWrap.innerHTML = `
+              <a href="${game.link}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                <span>Buka Link →</span>
+              </a>
+            `;
+          }
+        })
+        .catch(() => {
+          document.getElementById('gameCodeText').textContent = 'ERROR';
+          document.getElementById('gameTitle').textContent = 'Gagal memuat data game';
+        });
+    })();
+  </script>
+</body>
+</html>
