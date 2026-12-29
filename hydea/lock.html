@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -215,7 +216,7 @@
   <script>
     (function () {
       const SITE_KEY = 'hydea_site_unlocked';
-      const SITE_PW = 'vl9Qx-mP2v-K7z!'; // Ubah password di sini kalau mau
+      const VALID_PASSWORDS = ['vl9Qx-mP2v-K7z!', 'bbs']; // Password utama + admin
 
       const params = new URLSearchParams(window.location.search);
       const nextUrl = params.get('next') || 'index.html';
@@ -226,7 +227,7 @@
       const pwError = document.getElementById('pwError');
 
       function unlock() {
-        if (pwInput.value.trim() === SITE_PW) {
+        if (VALID_PASSWORDS.includes(pwInput.value.trim())) {
           localStorage.setItem(SITE_KEY, '1');
           p3Flash.classList.add('is-on');
           setTimeout(function () {
