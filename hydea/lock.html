@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HYDEA // LOCKED</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
       display: flex;
@@ -23,152 +18,45 @@
       position: relative;
       overflow: hidden;
     }
-
-    /* Overlay gelap & garis diagonal khas UI Persona 3 */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
       background:
-        repeating-linear-gradient(
-          -25deg,
-          transparent,
-          transparent 38px,
-          rgba(0, 229, 255, 0.06) 38px,
-          rgba(0, 229, 255, 0.06) 40px
-        ),
+        repeating-linear-gradient(-25deg, transparent, transparent 38px, rgba(0, 229, 255, 0.06) 38px, rgba(0, 229, 255, 0.06) 40px),
         rgba(0, 11, 41, 0.48);
       pointer-events: none;
     }
-
-    .p3-wrapper {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 400px;
-      transform: skewX(-6deg);
-    }
-
+    .p3-wrapper { position: relative; z-index: 1; width: 100%; max-width: 400px; transform: skewX(-6deg); }
     .badge {
-      display: inline-block;
-      background: #00e5ff;
-      color: #000b29;
-      font-weight: 900;
-      font-size: 11px;
-      letter-spacing: 3px;
-      padding: 6px 14px;
-      margin-bottom: -10px;
-      margin-left: 14px;
-      position: relative;
-      z-index: 2;
-      box-shadow: 4px 4px 0 #003cff;
-      text-transform: uppercase;
+      display: inline-block; background: #00e5ff; color: #000b29; font-weight: 900;
+      font-size: 11px; letter-spacing: 3px; padding: 6px 14px; margin-bottom: -10px;
+      margin-left: 14px; position: relative; z-index: 2; box-shadow: 4px 4px 0 #003cff; text-transform: uppercase;
     }
-
     .card {
-      background: rgba(1, 18, 66, 0.85);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 3px solid #00e5ff;
-      box-shadow: 10px 10px 0 rgba(0, 60, 255, 0.65);
-      padding: 34px 26px 26px;
-      text-align: center;
-      position: relative;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      background: rgba(1, 18, 66, 0.85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      border: 3px solid #00e5ff; box-shadow: 10px 10px 0 rgba(0, 60, 255, 0.65);
+      padding: 34px 26px 26px; text-align: center; position: relative; transition: border-color 0.2s, box-shadow 0.2s;
     }
-
-    .card.success {
-      border-color: #00ffaa;
-      box-shadow: 10px 10px 0 rgba(0, 255, 170, 0.55);
-    }
-
-    .card.error {
-      border-color: #ff2a5f;
-      box-shadow: 10px 10px 0 rgba(255, 42, 95, 0.55);
-      animation: shake 0.3s ease;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-
-    h1 {
-      font-size: 36px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 5px;
-      color: #ffffff;
-      text-shadow: 4px 4px 0 #003cff;
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      color: #8ee8ff;
-      text-transform: uppercase;
-      margin-bottom: 24px;
-    }
-
+    .card.success { border-color: #00ffaa; box-shadow: 10px 10px 0 rgba(0, 255, 170, 0.55); }
+    .card.error { border-color: #ff2a5f; box-shadow: 10px 10px 0 rgba(255, 42, 95, 0.55); animation: shake 0.3s ease; }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    h1 { font-size: 36px; font-weight: 900; font-style: italic; letter-spacing: 5px; color: #ffffff; text-shadow: 4px 4px 0 #003cff; margin-bottom: 6px; }
+    .subtitle { font-size: 11px; letter-spacing: 1.5px; color: #8ee8ff; text-transform: uppercase; margin-bottom: 24px; }
     input {
-      width: 100%;
-      padding: 14px 12px;
-      background: rgba(0, 9, 31, 0.9);
-      border-left: 6px solid #edff45;
-      border-top: 2px solid #00e5ff;
-      border-right: 2px solid #00e5ff;
-      border-bottom: 2px solid #00e5ff;
-      color: #edff45;
-      font-family: 'Courier New', monospace;
-      font-size: 15px;
-      font-weight: 900;
-      text-align: center;
-      letter-spacing: 1px;
-      outline: none;
-      margin-bottom: 18px;
+      width: 100%; padding: 14px 12px; background: rgba(0, 9, 31, 0.9);
+      border-left: 6px solid #edff45; border-top: 2px solid #00e5ff; border-right: 2px solid #00e5ff; border-bottom: 2px solid #00e5ff;
+      color: #edff45; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 900; text-align: center; letter-spacing: 1px; outline: none; margin-bottom: 18px;
     }
-
-    input::placeholder {
-      color: rgba(142, 232, 255, 0.45);
-      font-weight: normal;
-    }
-
+    input::placeholder { color: rgba(142, 232, 255, 0.45); font-weight: normal; }
     button {
-      display: block;
-      width: 100%;
-      padding: 13px;
-      font-size: 15px;
-      font-weight: 900;
-      font-style: italic;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      cursor: pointer;
-      background: #00e5ff;
-      color: #000b29;
-      border: none;
-      box-shadow: 5px 5px 0 #003cff;
-      transition: transform 0.1s, box-shadow 0.1s;
+      display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 900; font-style: italic;
+      letter-spacing: 2px; text-transform: uppercase; cursor: pointer; background: #00e5ff;
+      color: #000b29; border: none; box-shadow: 5px 5px 0 #003cff; transition: transform 0.1s, box-shadow 0.1s;
     }
-
-    button:active {
-      transform: translate(3px, 3px);
-      box-shadow: 2px 2px 0 #003cff;
-    }
-
-    .status {
-      min-height: 18px;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      margin-top: 16px;
-      color: #ff6b81;
-    }
-
-    .status.ok {
-      color: #00ffaa;
-    }
+    button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #003cff; }
+    .status { min-height: 18px; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-top: 16px; color: #ff6b81; }
+    .status.ok { color: #00ffaa; }
   </style>
 </head>
 <body>
@@ -177,47 +65,31 @@
     <div class="card" id="card">
       <h1>HYDEA</h1>
       <p class="subtitle">Masukkan password untuk akses</p>
-
       <form id="unlockForm">
-        <input
-          type="password"
-          id="pwInput"
-          placeholder="MASUKKAN PASSWORD..."
-          autocomplete="off"
-          required
-        />
+        <input type="password" id="pwInput" placeholder="MASUKKAN PASSWORD..." autocomplete="off" required />
         <button type="submit" id="unlockBtn">UNLOCK</button>
       </form>
-
       <p class="status" id="status"></p>
     </div>
   </div>
-
   <script>
-    // Ganti password di sini kalau mau
     const PASSWORD = 'bbs';
     const REDIRECT_URL = '/index.html';
-
     const form = document.getElementById('unlockForm');
     const pwInput = document.getElementById('pwInput');
     const statusEl = document.getElementById('status');
     const card = document.getElementById('card');
-
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = pwInput.value.trim();
-
       card.classList.remove('error', 'success');
       statusEl.className = 'status';
-
       if (val === PASSWORD) {
         card.classList.add('success');
         statusEl.classList.add('ok');
         statusEl.textContent = 'AKSES DITERIMA!';
         localStorage.setItem('hydea_site_unlocked', '1');
-        setTimeout(() => {
-          window.location.href = REDIRECT_URL;
-        }, 500);
+        setTimeout(() => { window.location.href = REDIRECT_URL; }, 400);
       } else {
         card.classList.add('error');
         statusEl.textContent = 'PASSWORD SALAH.';
