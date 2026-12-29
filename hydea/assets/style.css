@@ -1,5 +1,5 @@
 /* =========================================
-   HYDEA — DESIGN SYSTEM (FULL)
+   HYDEA — DESIGN SYSTEM (FULL & UPGRADED)
    "hydea last of kitty"
    ========================================= */
 
@@ -8,10 +8,10 @@
   --bg-midnight: #17182d;
   --bg-navy: #101126;
   --yellow: #edff45;
-  --yellow-soft: #f2ff7a;
+  --yellow-soft: #f4ff8a;
   --yellow-dim: rgba(237, 255, 69, 0.14);
-  --border-strong: rgba(237, 255, 69, 0.35);
-  --border-subtle: rgba(237, 255, 69, 0.15);
+  --border-strong: rgba(237, 255, 69, 0.38);
+  --border-subtle: rgba(237, 255, 69, 0.16);
   --white: #f5f5f5;
   --muted: #a5a5c7;
   --font-serif: 'Playfair Display', 'Times New Roman', serif;
@@ -56,7 +56,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0, 0, 50, 0.85) 0%, rgba(0, 0, 15, 0.97) 100%);
+  background: linear-gradient(145deg, rgba(0, 0, 52, 0.84) 0%, rgba(0, 0, 16, 0.96) 100%);
   pointer-events: none;
   z-index: 0;
 }
@@ -66,7 +66,7 @@ body::after {
   position: fixed;
   inset: 0;
   pointer-events: none;
-  opacity: 0.08;
+  opacity: 0.07;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   z-index: 1;
 }
@@ -86,7 +86,7 @@ img {
 
 ::-webkit-scrollbar { width: 5px; height: 5px; }
 ::-webkit-scrollbar-track { background: rgba(0, 0, 20, 0.7); }
-::-webkit-scrollbar-thumb { background: rgba(237, 255, 69, 0.35); }
+::-webkit-scrollbar-thumb { background: rgba(237, 255, 69, 0.35); border-radius: 99px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--yellow); }
 
 @keyframes hermes-glow {
@@ -96,11 +96,11 @@ img {
 
 @keyframes pulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.3; transform: scale(0.8); }
+  50% { opacity: 0.35; transform: scale(0.8); }
 }
 
 @keyframes hermes-fade {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
@@ -188,6 +188,7 @@ img {
   padding: 14px 16px;
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid var(--border-strong);
+  border-radius: 6px;
   color: var(--white);
   font-family: var(--font-mono);
   font-size: 14px;
@@ -198,7 +199,7 @@ img {
 
 .site-gate-input:focus {
   border-color: var(--yellow);
-  box-shadow: 0 0 18px rgba(237, 255, 69, 0.2);
+  box-shadow: 0 0 18px rgba(237, 255, 69, 0.22);
 }
 
 .site-gate-btn {
@@ -207,6 +208,7 @@ img {
   background: var(--yellow);
   color: var(--bg-blue);
   border: 2px solid var(--yellow);
+  border-radius: 6px;
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
@@ -229,7 +231,9 @@ img {
   position: fixed;
   inset: 0;
   z-index: 9999999;
-  background: #000;
+  background: rgba(0, 0, 12, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -237,7 +241,7 @@ img {
 }
 
 .agegate.is-hidden { display: none !important; }
-.agegate-inner { width: 100%; max-width: 360px; text-align: center; }
+.agegate-inner { width: 100%; max-width: 360px; text-align: center; animation: hermes-fade 0.35s ease; }
 
 .agegate-brand {
   font-family: var(--font-serif);
@@ -246,7 +250,7 @@ img {
   font-style: italic;
   line-height: 1.05;
   color: var(--white);
-  margin-bottom: 26px;
+  margin-bottom: 24px;
 }
 
 .agegate-brand em {
@@ -258,29 +262,34 @@ img {
 .agegate-text {
   font-size: 12px;
   font-weight: 700;
-  line-height: 1.7;
+  line-height: 1.75;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(245, 245, 245, 0.78);
-  margin-bottom: 30px;
+  color: rgba(245, 245, 245, 0.8);
+  margin-bottom: 28px;
 }
 
-.agegate-btns { display: flex; gap: 14px; justify-content: center; }
+.agegate-btns { display: flex; gap: 12px; justify-content: center; }
 
 .agegate-btn {
-  min-width: 112px;
-  padding: 14px 22px;
+  min-width: 118px;
+  padding: 13px 22px;
   font-family: var(--font-mono);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   border: 2px solid;
+  border-radius: 6px;
   cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
 }
 
+.agegate-btn:active { transform: scale(0.96); }
 .agegate-btn.ok { background: var(--yellow); border-color: var(--yellow); color: var(--bg-blue); }
-.agegate-btn.cancel { background: transparent; border-color: rgba(245, 245, 245, 0.3); color: var(--white); }
+.agegate-btn.ok:hover { background: var(--yellow-soft); }
+.agegate-btn.cancel { background: transparent; border-color: rgba(245, 245, 245, 0.32); color: var(--white); }
+.agegate-btn.cancel:hover { border-color: #ff6b6b; color: #ff6b6b; }
 
 /* =========================================
    SHELL & TOPBAR
@@ -300,11 +309,12 @@ img {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 18px;
-  background: rgba(10, 11, 30, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  padding: 12px 16px;
+  background: rgba(8, 9, 26, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--border-subtle);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
 }
 
 .hermes-brand {
@@ -334,7 +344,7 @@ img {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-strong);
   color: var(--white);
   display: inline-flex;
@@ -355,10 +365,12 @@ img {
   stroke-linejoin: round;
 }
 
-.icon-btn:hover {
+.icon-btn:hover,
+.icon-btn:active {
   border-color: var(--yellow);
   color: var(--yellow);
-  background: rgba(237, 255, 69, 0.1);
+  background: rgba(237, 255, 69, 0.12);
+  transform: scale(0.96);
 }
 
 /* =========================================
@@ -374,7 +386,7 @@ img {
 
 .hermes-section {
   margin-bottom: 36px;
-  animation: hermes-fade 0.5s ease both;
+  animation: hermes-fade 0.45s ease both;
 }
 
 .section-head {
@@ -423,7 +435,8 @@ img {
   transition: all 0.2s ease;
 }
 
-.section-pill-link:hover {
+.section-pill-link:hover,
+.section-pill-link:active {
   background: var(--yellow);
   color: var(--bg-blue);
   border-color: var(--yellow);
@@ -447,7 +460,7 @@ img {
   flex: 0 0 162px;
   scroll-snap-align: center;
   transform: scale(0.94);
-  opacity: 0.78;
+  opacity: 0.8;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
               opacity 0.35s ease,
               border-color 0.3s ease,
@@ -501,18 +514,18 @@ img {
   position: relative;
   display: flex;
   flex-direction: column;
-  background: rgba(16, 17, 38, 0.78);
+  background: rgba(14, 15, 36, 0.82);
   border: 1px solid var(--border-subtle);
-  border-radius: 10px;
+  border-radius: 12px;
   text-decoration: none;
   color: var(--white);
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s, box-shadow 0.25s;
 }
 
 .card-grid .card-item:hover,
 .card-grid .card-item:active {
-  transform: translateY(-5px) scale(1.02);
+  transform: translateY(-4px) scale(1.02);
   border-color: var(--yellow);
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55), 0 0 18px rgba(237, 255, 69, 0.25);
 }
@@ -526,9 +539,9 @@ img {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   text-align: center;
-  padding: 4px 6px;
-  border-bottom: 1px solid rgba(237, 255, 69, 0.35);
-  text-shadow: 0 0 8px rgba(237, 255, 69, 0.6);
+  padding: 5px 6px;
+  border-bottom: 1px solid rgba(237, 255, 69, 0.32);
+  text-shadow: 0 0 8px rgba(237, 255, 69, 0.55);
 }
 
 .card-cover-wrap {
@@ -548,7 +561,7 @@ img {
 
 .card-item:hover .card-cover,
 .card-item.is-popout .card-cover {
-  transform: scale(1.04);
+  transform: scale(1.05);
 }
 
 .card-tl-badge {
@@ -563,16 +576,16 @@ img {
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 3px 7px;
+  padding: 3px 8px;
   border-radius: 999px;
-  box-shadow: 0 0 10px rgba(237, 255, 69, 0.55);
+  box-shadow: 0 0 12px rgba(237, 255, 69, 0.55);
 }
 
 .card-body {
-  padding: 10px 10px 12px;
+  padding: 10px 11px 12px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 
 .card-title {
@@ -580,7 +593,7 @@ img {
   font-size: 14px;
   font-weight: 900;
   font-style: italic;
-  line-height: 1.2;
+  line-height: 1.22;
   color: var(--white);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -607,6 +620,7 @@ img {
   padding: 50px 16px;
   color: var(--muted);
   border: 1px dashed var(--border-subtle);
+  border-radius: 10px;
   font-size: 12px;
 }
 
@@ -639,7 +653,7 @@ img {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: rgba(16, 17, 38, 0.85);
+  background: rgba(14, 15, 36, 0.88);
   border: 1px solid var(--border-strong);
   border-radius: 12px;
   padding: 6px 6px 6px 14px;
@@ -649,7 +663,7 @@ img {
 
 .search-box-wrap:focus-within {
   border-color: var(--yellow);
-  box-shadow: 0 0 22px rgba(237, 255, 69, 0.2);
+  box-shadow: 0 0 22px rgba(237, 255, 69, 0.22);
 }
 
 .search-box-icon {
@@ -713,7 +727,7 @@ img {
   flex-shrink: 0;
   padding: 7px 14px;
   border-radius: 8px;
-  background: rgba(16, 17, 38, 0.72);
+  background: rgba(14, 15, 36, 0.78);
   border: 1px solid var(--border-subtle);
   color: var(--white);
   font-family: var(--font-mono);
@@ -755,13 +769,14 @@ img {
   flex: 1;
   padding: 12px 14px;
   border-radius: 10px;
-  background: rgba(16, 17, 38, 0.78);
+  background: rgba(14, 15, 36, 0.82);
   border: 1px solid var(--border-strong);
   color: var(--white);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
   cursor: pointer;
+  transition: all 0.2s ease;
 }
 
 .filter-toggle-btn.is-active { background: var(--yellow); color: var(--bg-blue); }
@@ -770,7 +785,7 @@ img {
   flex: 1.2;
   padding: 12px 14px;
   border-radius: 10px;
-  background: rgba(16, 17, 38, 0.88);
+  background: rgba(14, 15, 36, 0.9);
   border: 1px solid var(--border-strong);
   color: var(--white);
   font-family: var(--font-mono);
@@ -780,13 +795,13 @@ img {
 }
 
 /* =========================================
-   GAME.HTML — DETAIL PAGE
+   GAME.HTML — DETAIL PAGE (UPGRADED)
    ========================================= */
 .game-page {
   position: relative;
   z-index: 2;
   min-height: 100vh;
-  padding: 78px 20px 44px;
+  padding: 82px 20px 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -795,8 +810,8 @@ img {
 
 .game-back {
   position: fixed;
-  top: 20px;
-  left: 20px;
+  top: 18px;
+  left: 18px;
   z-index: 40;
   font-size: 11px;
   font-weight: 700;
@@ -804,15 +819,30 @@ img {
   text-transform: uppercase;
   color: var(--white);
   text-decoration: none;
-  padding: 8px 14px;
-  background: rgba(16, 17, 38, 0.78);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--border-subtle);
+  padding: 9px 15px;
+  background: rgba(14, 15, 36, 0.82);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  transition: all 0.2s ease;
 }
 
-.game-back:hover { border-color: var(--yellow); color: var(--yellow); }
+.game-back:hover,
+.game-back:active {
+  border-color: var(--yellow);
+  color: var(--yellow);
+  transform: translateX(-2px);
+}
 
-.game-container { width: 100%; max-width: 380px; display: flex; flex-direction: column; align-items: center; }
+.game-container {
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: hermes-fade 0.45s ease both;
+}
 
 .game-code-badge {
   display: inline-flex;
@@ -825,7 +855,7 @@ img {
   color: var(--yellow);
   padding-bottom: 6px;
   border-bottom: 1px solid rgba(237, 255, 69, 0.4);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .game-code-dot {
@@ -833,80 +863,40 @@ img {
   height: 6px;
   background: var(--yellow);
   border-radius: 50%;
+  box-shadow: 0 0 8px var(--yellow);
   animation: pulse 1.8s ease-in-out infinite;
 }
 
 .game-tl-pill {
+  display: inline-block;
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--yellow);
+  background: rgba(237, 255, 69, 0.08);
   border: 1.5px solid var(--yellow);
   border-radius: 999px;
   padding: 6px 18px;
   margin-bottom: 16px;
+  box-shadow: 0 0 14px rgba(237, 255, 69, 0.18);
 }
 
 .game-cover-box {
-  width: 240px;
+  width: 260px;
   max-width: 100%;
-  margin: 0 auto 16px;
-  border-radius: 12px;
-  border: 2px solid rgba(237, 255, 69, 0.3);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.72);
+  margin: 0 auto 20px;
+  border-radius: 14px;
+  border: 2px solid rgba(237, 255, 69, 0.35);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.78), 0 0 24px rgba(237, 255, 69, 0.12);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  background: var(--bg-midnight);
 }
 
 .game-watermark {
   background: rgba(237, 255, 69, 0.14);
   color: var(--yellow);
   font-family: var(--font-cond);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-align: center;
-  padding: 5px 6px;
-  border-bottom: 1px solid rgba(237, 255, 69, 0.35);
-}
-
-.game-cover { width: 100%; height: auto; display: block; }
-
-.game-title {
-  font-family: var(--font-serif);
-  font-size: 22px;
-  font-weight: 900;
-  font-style: italic;
-  text-align: center;
-  margin-bottom: 6px;
-}
-
-.game-meta {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--yellow);
-  text-align: center;
-  margin-bottom: 18px;
-}
-
-.game-pw-box { margin-bottom: 16px; font-size: 12px; font-weight: 700; cursor: pointer; }
-.game-pw-label { color: var(--white); }
-.game-pw-value { color: var(--yellow); text-shadow: 0 0 10px rgba(237, 255, 69, 0.65); }
-
-.game-links { width: 100%; display: flex; flex-direction: column; gap: 10px; }
-
-.btn-primary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 20px 24px;
-  background: var(--yellow);
-  color: var(--bg-blue);
-  font-size: 14px;
-  font-weight: 700;
-  te
+  font-siz
