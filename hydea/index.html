@@ -2,82 +2,302 @@
 <html lang="id">
 <head>
   <script>
-  if (localStorage.getItem('hydea_site_unlocked') !== '1') {
-    var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
-    window.location.replace('lock.html?next=' + next);
-  }
-</script>
+    if (localStorage.getItem('hydea_site_unlocked') !== '1') {
+      var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+      window.location.replace('lock.html?next=' + next);
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hydea last of kitty — Katalog Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=4" />
+  <style>
+    /* Slide-out Drawer (Gaya Koycash — Tema Hydea) */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      background: rgba(0, 0, 12, 0.72);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .drawer-overlay.is-open { opacity: 1; visibility: visible; }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 9999;
+      width: 86%;
+      max-width: 340px;
+      height: 100vh;
+      background: #0d0e22;
+      border-right: 1px solid rgba(237, 255, 69, 0.28);
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.75);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 18px 22px;
+      transform: translateX(-100%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow-y: auto;
+    }
+    .side-drawer.is-open { transform: translateX(0); }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(237, 255, 69, 0.14);
+    }
+    .drawer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 900;
+      font-style: italic;
+      color: #f5f5f5;
+      text-decoration: none;
+      line-height: 1;
+    }
+    .drawer-brand em { color: #edff45; font-style: italic; }
+
+    .drawer-close {
+      width: 40px;
+      height: 40px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(237, 255, 69, 0.3);
+      border-radius: 10px;
+      color: #f5f5f5;
+      font-size: 22px;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .drawer-close:hover { border-color: #edff45; color: #edff45; }
+
+    .drawer-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(245, 245, 245, 0.1);
+      margin-bottom: 16px;
+    }
+    .drawer-tab {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 4px;
+      color: rgba(245, 245, 245, 0.85);
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+    .drawer-tab svg {
+      width: 15px;
+      height: 15px;
+      stroke: #edff45;
+      fill: none;
+      stroke-width: 1.8;
+      flex-shrink: 0;
+    }
+    .drawer-tab:hover { background: rgba(237, 255, 69, 0.1); color: #edff45; }
+
+    .drawer-menu { display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .drawer-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      background: rgba(23, 24, 52, 0.72);
+      border: 1px solid rgba(237, 255, 69, 0.18);
+      border-radius: 12px;
+      color: #f5f5f5;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .drawer-card:hover {
+      border-color: #edff45;
+      background: rgba(237, 255, 69, 0.08);
+      transform: translateX(3px);
+    }
+    .drawer-card-icon {
+      width: 22px;
+      height: 22px;
+      stroke: #edff45;
+      fill: none;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .drawer-card-text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+    .drawer-card-title {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .drawer-card-sub { font-size: 10px; color: #a5a5c7; }
+    .drawer-card-arrow {
+      width: 16px;
+      height: 16px;
+      stroke: rgba(237, 255, 69, 0.65);
+      fill: none;
+      stroke-width: 2;
+      flex-shrink: 0;
+    }
+
+    .drawer-wa-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 20px;
+      padding: 14px 16px;
+      background: #137a52;
+      border: 1px solid #25d366;
+      border-radius: 12px;
+      color: #ffffff;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+    .drawer-wa-btn:hover { background: #0f6644; transform: translateY(-2px); }
+    .drawer-wa-icon { width: 24px; height: 24px; fill: #ffffff; flex-shrink: 0; }
+    .drawer-wa-text { display: flex; flex-direction: column; flex: 1; line-height: 1.2; }
+    .drawer-wa-sub { font-size: 10px; opacity: 0.88; }
+    .drawer-wa-title { font-size: 13px; font-weight: 700; }
+
+    .drawer-tagline {
+      text-align: center;
+      margin-top: 14px;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: rgba(245, 245, 245, 0.45);
+    }
+  </style>
 </head>
 <body>
 
-  <!-- SITE PASSWORD GATE (INTRO GIF -> BAR PASSWORD) -->
-  <div class="site-gate" id="siteGate">
-    <div class="site-gate-intro" id="siteGateIntro">
-      <img src="https://www.image2url.com/r2/default/gifs/1798488666274-72146c65-b208-4878-89ff-97da5e72a701.gif" alt="HYDEA Intro" />
+  <!-- OVERLAY & SLIDE-OUT DRAWER -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="side-drawer" id="sideDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <a href="index.html" class="drawer-brand">hydea <em>kitty</em></a>
+      <button type="button" class="drawer-close" id="drawerClose" aria-label="Tutup menu">×</button>
     </div>
 
-    <div class="site-gate-inner is-waiting" id="siteGateForm">
-      <div class="site-gate-brand">hydea<br>last of <em>kitty</em></div>
-      <p class="site-gate-text">Situs ini dilindungi password. Masukkan password untuk melanjutkan.</p>
-      <input type="password" class="site-gate-input" id="sitePwInput" placeholder="Masukkan password..." autocomplete="off" />
-      <button type="button" class="site-gate-btn" id="sitePwBtn">Buka</button>
-      <div class="site-gate-error" id="sitePwError"></div>
+    <div class="drawer-tabs">
+      <a href="index.html" class="drawer-tab">
+        <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        <span>Home</span>
+      </a>
+      <a href="cari.html" class="drawer-tab">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <span>Cari</span>
+      </a>
+      <a href="#topGames" class="drawer-tab" id="tabTopGame">
+        <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/></svg>
+        <span>Top Game</span>
+      </a>
     </div>
-  </div>
 
+    <nav class="drawer-menu">
+      <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="drawer-card">
+        <svg class="drawer-card-icon" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01"/></svg>
+        <div class="drawer-card-text">
+          <span class="drawer-card-title">Request Game</span>
+        </div>
+        <svg class="drawer-card-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a href="https://youtube.com/shorts/ffDz8Ny_WS4?si=saoiK-9pvM3xG_rD" target="_blank" rel="noopener noreferrer" class="drawer-card">
+        <svg class="drawer-card-icon" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+        <div class="drawer-card-text">
+          <span class="drawer-card-title">Langkah Download</span>
+        </div>
+        <svg class="drawer-card-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="drawer-card">
+        <svg class="drawer-card-icon" viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/></svg>
+        <div class="drawer-card-text">
+          <span class="drawer-card-title">Bantuan</span>
+        </div>
+        <svg class="drawer-card-arrow" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
+      </a>
+
+      <a href="https://trakteer.id/" target="_blank" rel="noopener noreferrer" class="drawer-card">
+        <svg class="drawer-card-icon" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <div class="drawer-card-text">
+          <span class="drawer-card-title">Bantu Admin</span>
+          <span class="drawer-card-sub">Support di Trakteer</span>
+        </div>
+        <svg class="drawer-card-arrow" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+      </a>
+    </nav>
+
+    <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="drawer-wa-btn">
+      <svg class="drawer-wa-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.7-1.1-4.4-3.8-4.5-4-.1-.2-1.1-1.4-1.1-2.7s.7-1.9.9-2.2c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .4-.1.2-.2.3-.3.4l-.4.4c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.3.1 1.7.8 2 .9.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg>
+      <div class="drawer-wa-text">
+        <span class="drawer-wa-sub">Update Info</span>
+        <span class="drawer-wa-title">Saluran WA</span>
+      </div>
+      <svg class="drawer-card-arrow" style="stroke:#fff;" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+    </a>
+
+    <div class="drawer-tagline">hydea last of kitty</div>
+  </aside>
+
+  <!-- SHELL UTAMA -->
   <div class="hermes-shell">
     <header class="hermes-topbar">
-      <a href="cari.html" class="icon-btn" aria-label="Buka Pencarian">
-        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
-      </a>
-      <a href="index.html" class="hermes-brand">hydea<br>last of <em>kitty</em></a>
+      <button type="button" class="icon-btn" id="menuOpenBtn" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <a href="index.html" class="hermes-brand">hydea <em>kitty</em></a>
+
       <div class="topbar-actions">
-        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Channel Resmi">
-          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
-        </a>
-        <a href="cari.html" class="icon-btn" aria-label="Cari Game">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
+        <a href="cari.html" class="icon-btn" aria-label="Cari game">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         </a>
       </div>
     </header>
 
     <main class="hermes-main">
-      <section class="hermes-section">
+      <!-- SECTION: TERBARU / TOP -->
+      <section class="hermes-section" id="topGames">
         <div class="section-head">
           <div>
-            <div class="section-kicker">No. 001 — KATALOG</div>
-            <h1 class="section-title">List Game</h1>
-            <p class="section-sub" id="totalSub">Jelajahi koleksi terbaru hydea.</p>
+            <div class="section-kicker">PILIHAN UTAMA</div>
+            <h2 class="section-title">Top & Terbaru</h2>
+            <p class="section-sub">Geser ke samping untuk melihat game unggulan</p>
           </div>
           <a href="cari.html" class="section-pill-link">Lihat Semua</a>
         </div>
-        <div class="card-row" id="latestRow"></div>
+        <div class="card-row" id="featuredRow"></div>
       </section>
 
-      <section class="hermes-section" id="tlSection">
-        <div class="section-head">
-          <div>
-            <h2 class="section-title">TL Indonesia</h2>
-            <p class="section-sub" id="tlSub">Sudah diterjemahkan ke bahasa Indonesia.</p>
-          </div>
-          <a href="cari.html?tl=1" class="section-pill-link">Lihat Semua</a>
-        </div>
-        <div class="card-row" id="tlRow"></div>
-      </section>
-
+      <!-- SECTION: SEMUA GAME -->
       <section class="hermes-section">
         <div class="section-head">
           <div>
+            <div class="section-kicker">KOLEKSI LENGKAP</div>
             <h2 class="section-title">Semua Game</h2>
-            <p class="section-sub">Klik kartu untuk membuka detail dan link akses.</p>
           </div>
+          <a href="cari.html" class="section-pill-link">Filter</a>
         </div>
         <div class="card-grid" id="allGrid"></div>
       </section>
@@ -88,90 +308,46 @@
 
   <script>
     (function () {
-      const SITE_KEY = 'hydea_site_unlocked';
-      const SITE_PW = 'vl9Qx-mP2v-K7z!';
-      const INTRO_DURATION = 2600;
+      // Slide-out Drawer
+      const openBtn = document.getElementById('menuOpenBtn');
+      const closeBtn = document.getElementById('drawerClose');
+      const drawer = document.getElementById('sideDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      const tabTopGame = document.getElementById('tabTopGame');
 
-      const gate = document.getElementById('siteGate');
-      const intro = document.getElementById('siteGateIntro');
-      const form = document.getElementById('siteGateForm');
-      const pwInput = document.getElementById('sitePwInput');
-      const pwBtn = document.getElementById('sitePwBtn');
-      const pwError = document.getElementById('sitePwError');
-
-      if (localStorage.getItem(SITE_KEY) === '1') {
-        gate.classList.add('is-hidden');
-      } else {
-        setTimeout(() => {
-          intro.classList.add('is-done');
-          form.classList.remove('is-waiting');
-          setTimeout(() => pwInput.focus(), 450);
-        }, INTRO_DURATION);
+      function openDrawer() {
+        drawer.classList.add('is-open');
+        overlay.classList.add('is-open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+      function closeDrawer() {
+        drawer.classList.remove('is-open');
+        overlay.classList.remove('is-open');
+        drawer.setAttribute('aria-hidden', 'true');
       }
 
-      function tryUnlock() {
-        if (pwInput.value === SITE_PW) {
-          localStorage.setItem(SITE_KEY, '1');
-          gate.classList.add('is-hidden');
-          pwError.textContent = '';
-        } else {
-          pwError.textContent = 'Password salah.';
-          pwInput.focus();
-        }
-      }
-      pwBtn.addEventListener('click', tryUnlock);
-      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+      if (openBtn) openBtn.addEventListener('click', openDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (overlay) overlay.addEventListener('click', closeDrawer);
+      if (tabTopGame) tabTopGame.addEventListener('click', closeDrawer);
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
-      document.addEventListener('contextmenu', e => e.preventDefault());
-      document.addEventListener('dragstart', e => e.preventDefault());
-
-      function enablePopout(row) {
-        if (!row) return;
-        let ticking = false;
-
-        function updateActive() {
-          const cards = row.querySelectorAll('.card-item');
-          if (!cards.length) return;
-          const rowRect = row.getBoundingClientRect();
-          const centerX = rowRect.left + rowRect.width / 2;
-          let closest = null;
-          let minDist = Infinity;
-
-          cards.forEach(card => {
-            const rect = card.getBoundingClientRect();
-            const cardCenter = rect.left + rect.width / 2;
-            const dist = Math.abs(centerX - cardCenter);
-            if (dist < minDist) {
-              minDist = dist;
-              closest = card;
-            }
-          });
-
-          cards.forEach(c => c.classList.toggle('is-popout', c === closest));
-          ticking = false;
-        }
-
-        row.addEventListener('scroll', () => {
-          if (!ticking) {
-            requestAnimationFrame(updateActive);
-            ticking = true;
-          }
-        }, { passive: true });
-
-        setTimeout(updateActive, 80);
-      }
-
-      function cardHTML(g) {
+      // Render Kartu Game
+      function makeCard(game) {
+        const href = game.code
+          ? `game.html?code=${encodeURIComponent(game.code)}`
+          : `game.html?slug=${encodeURIComponent(game.slug || '')}`;
+        const tlBadge = game.tl ? `<span class="card-tl-badge">TL ID</span>` : '';
         return `
-          <a href="game.html?code=${encodeURIComponent(g.code)}" class="card-item">
-            <div class="card-watermark">HYDEA LAST OF KITTY</div>
+          <a href="${href}" class="card-item">
+            <div class="card-watermark">HYDEA</div>
             <div class="card-cover-wrap">
-              ${g.tl ? '<span class="card-tl-badge">TL Indonesia</span>' : ''}
-              <img src="${g.cover}" alt="${g.title}" class="card-cover" loading="lazy" />
+              ${tlBadge}
+              <img src="${game.cover || ''}" alt="${game.title || ''}" class="card-cover" loading="lazy" />
             </div>
             <div class="card-body">
-              <div class="card-title">${g.title}</div>
-              <div class="card-meta">${g.meta || ''}</div>
+              <div class="card-title">${game.title || 'Tanpa Judul'}</div>
+              <div class="card-meta">${game.meta || ''}</div>
             </div>
           </a>
         `;
@@ -179,27 +355,17 @@
 
       fetch('games.json')
         .then(r => r.json())
-        .then(games => {
-          const list = Array.isArray(games) ? games : [];
-          const reversed = list.slice().reverse();
-          const tlGames = reversed.filter(g => g.tl === true);
+        .then(list => {
+          const featuredRow = document.getElementById('featuredRow');
+          const allGrid = document.getElementById('allGrid');
 
-          document.getElementById('totalSub').textContent = `${list.length} game tersedia di katalog.`;
-          document.getElementById('tlSub').textContent = `${tlGames.length} game TL Indonesia siap dimainkan.`;
-
-          const latestRow = document.getElementById('latestRow');
-          latestRow.innerHTML = reversed.slice(0, 12).map(cardHTML).join('');
-          enablePopout(latestRow);
-
-          document.getElementById('allGrid').innerHTML = reversed.map(cardHTML).join('');
-
-          const tlRow = document.getElementById('tlRow');
-          if (tlGames.length > 0) {
-            tlRow.innerHTML = tlGames.slice(0, 12).map(cardHTML).join('');
-            enablePopout(tlRow);
-          } else {
-            document.getElementById('tlSection').style.display = 'none';
+          if (!Array.isArray(list) || list.length === 0) {
+            allGrid.innerHTML = `<div class="card-empty">Belum ada game di katalog.</div>`;
+            return;
           }
+
+          featuredRow.innerHTML = list.slice(0, 8).map(makeCard).join('');
+          allGrid.innerHTML = list.map(makeCard).join('');
         })
         .catch(() => {
           document.getElementById('allGrid').innerHTML = `<div class="card-empty">Gagal memuat games.json.</div>`;
