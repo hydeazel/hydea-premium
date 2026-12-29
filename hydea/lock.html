@@ -135,7 +135,7 @@
       font-weight: normal;
     }
 
-    button, .btn-key {
+    button {
       display: block;
       width: 100%;
       padding: 13px;
@@ -145,33 +145,16 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
-    }
-
-    button {
       background: #00e5ff;
       color: #000b29;
       border: none;
       box-shadow: 5px 5px 0 #003cff;
-      margin-bottom: 14px;
+      transition: transform 0.1s, box-shadow 0.1s;
     }
 
-    button:active, .btn-key:active {
+    button:active {
       transform: translate(3px, 3px);
       box-shadow: 2px 2px 0 #003cff;
-    }
-
-    button:disabled {
-      opacity: 0.6;
-      cursor: wait;
-    }
-
-    .btn-key {
-      background: rgba(0, 9, 31, 0.75);
-      color: #edff45;
-      border: 2px dashed #edff45;
-      box-shadow: 5px 5px 0 rgba(237, 255, 69, 0.25);
     }
 
     .status {
@@ -193,73 +176,52 @@
     <div class="badge">DARK HOUR // LOCKED</div>
     <div class="card" id="card">
       <h1>HYDEA</h1>
-      <p class="subtitle">Masukkan key untuk akses</p>
+      <p class="subtitle">Masukkan password untuk akses</p>
 
       <form id="unlockForm">
         <input
-          type="text"
+          type="password"
           id="pwInput"
-          placeholder="TEMPEL KEY / PASSWORD..."
+          placeholder="MASUKKAN PASSWORD..."
           autocomplete="off"
           required
         />
         <button type="submit" id="unlockBtn">UNLOCK</button>
       </form>
 
-      <a class="btn-key" href="/api/key" target="_blank" rel="noopener">
-        GET KEY (5 MENIT)
-      </a>
-
       <p class="status" id="status"></p>
     </div>
   </div>
 
   <script>
-    // Sesuaikan dengan nama file katalogmu (misal 'katalog.html' atau 'index.html')
-    const REDIRECT_URL = 'game.html';
+    // Ganti password di sini kalau mau
+    const PASSWORD = 'bbs';
+    const REDIRECT_URL = '/index.html';
 
     const form = document.getElementById('unlockForm');
     const pwInput = document.getElementById('pwInput');
-    const unlockBtn = document.getElementById('unlockBtn');
     const statusEl = document.getElementById('status');
     const card = document.getElementById('card');
 
-    form.addEventListener('submit', async (e) => {
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const password = pwInput.value.trim();
-      if (!password) return;
+      const val = pwInput.value.trim();
 
       card.classList.remove('error', 'success');
       statusEl.className = 'status';
-      statusEl.textContent = 'MEMERIKSA...';
-      unlockBtn.disabled = true;
 
-      try {
-        const res = await fetch('/api/check-pw', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ password })
-        });
-
-        const data = await res.json();
-
-        if (res.ok && data.ok) {
-          card.classList.add('success');
-          statusEl.classList.add('ok');
-          statusEl.textContent = 'AKSES DITERIMA!';
-          sessionStorage.setItem('hydea_unlocked', 'true');
-          setTimeout(() => {
-            window.location.href = REDIRECT_URL;
-          }, 600);
-        } else {
-          card.classList.add('error');
-          statusEl.textContent = data.error || 'KEY SALAH ATAU KEDALUWARSA.';
-        }
-      } catch (err) {
+      if (val === PASSWORD) {
+        card.classList.add('success');
+        statusEl.classList.add('ok');
+        statusEl.textContent = 'AKSES DITERIMA!';
+        localStorage.setItem('hydea_site_unlocked', '1');
+        setTimeout(() => {
+          window.location.href = REDIRECT_URL;
+        }, 500);
+      } else {
         card.classList.add('error');
-        statusEl.textContent = 'GAGAL TERHUBUNG KE SERVER.';
-      } finally {
-        unlockBtn.disabled = false;
+        statusEl.textContent = 'PASSWORD SALAH.';
+        pwInput.focus();
       }
     });
   </script>
