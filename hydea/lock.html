@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HYDEA — Locked</title>
+  <title>HYDEA // LOCKED</title>
   <style>
     * {
       box-sizing: border-box;
@@ -16,45 +16,75 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #020b24;
-      color: #f2f8ff;
-      font-family: 'Courier New', Courier, monospace;
+      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #000b29;
+      color: #ffffff;
+      font-family: 'Segoe UI', Impact, sans-serif;
       padding: 20px;
       position: relative;
+      overflow: hidden;
     }
 
-    /* Overlay tipis biar kotak & teks tetap jelas dibaca di atas GIF */
+    /* Overlay gelap & garis diagonal khas UI Persona 3 */
     body::before {
       content: '';
       position: fixed;
       inset: 0;
-      background: rgba(2, 11, 36, 0.45);
+      background:
+        repeating-linear-gradient(
+          -25deg,
+          transparent,
+          transparent 38px,
+          rgba(0, 229, 255, 0.06) 38px,
+          rgba(0, 229, 255, 0.06) 40px
+        ),
+        rgba(0, 11, 41, 0.48);
       pointer-events: none;
     }
 
-    .card {
+    .p3-wrapper {
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 380px;
-      background: rgba(5, 24, 69, 0.78);
+      max-width: 400px;
+      transform: skewX(-6deg);
+    }
+
+    .badge {
+      display: inline-block;
+      background: #00e5ff;
+      color: #000b29;
+      font-weight: 900;
+      font-size: 11px;
+      letter-spacing: 3px;
+      padding: 6px 14px;
+      margin-bottom: -10px;
+      margin-left: 14px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 4px 4px 0 #003cff;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: rgba(1, 18, 66, 0.85);
       backdrop-filter: blur(6px);
       -webkit-backdrop-filter: blur(6px);
-      border: 2px solid #00e5ff;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
-      padding: 32px 24px;
+      border: 3px solid #00e5ff;
+      box-shadow: 10px 10px 0 rgba(0, 60, 255, 0.65);
+      padding: 34px 26px 26px;
       text-align: center;
+      position: relative;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .card.success {
       border-color: #00ffaa;
-      box-shadow: 0 0 32px rgba(0, 255, 170, 0.45);
+      box-shadow: 10px 10px 0 rgba(0, 255, 170, 0.55);
     }
 
     .card.error {
-      border-color: #ff3b5c;
-      box-shadow: 0 0 24px rgba(255, 59, 92, 0.35);
+      border-color: #ff2a5f;
+      box-shadow: 10px 10px 0 rgba(255, 42, 95, 0.55);
       animation: shake 0.3s ease;
     }
 
@@ -65,58 +95,71 @@
     }
 
     h1 {
-      font-size: 28px;
-      letter-spacing: 4px;
-      color: #00e5ff;
+      font-size: 36px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 5px;
+      color: #ffffff;
+      text-shadow: 4px 4px 0 #003cff;
       margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 12px;
-      opacity: 0.85;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      color: #8ee8ff;
+      text-transform: uppercase;
       margin-bottom: 24px;
     }
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      background: rgba(1, 8, 24, 0.85);
-      border: 1px solid #00e5ff;
+      padding: 14px 12px;
+      background: rgba(0, 9, 31, 0.9);
+      border-left: 6px solid #edff45;
+      border-top: 2px solid #00e5ff;
+      border-right: 2px solid #00e5ff;
+      border-bottom: 2px solid #00e5ff;
       color: #edff45;
-      font-family: inherit;
+      font-family: 'Courier New', monospace;
       font-size: 15px;
+      font-weight: 900;
       text-align: center;
+      letter-spacing: 1px;
       outline: none;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     input::placeholder {
-      color: rgba(242, 248, 255, 0.45);
+      color: rgba(142, 232, 255, 0.45);
+      font-weight: normal;
     }
 
     button, .btn-key {
       display: block;
       width: 100%;
-      padding: 12px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: bold;
-      letter-spacing: 1px;
+      padding: 13px;
+      font-size: 15px;
+      font-weight: 900;
+      font-style: italic;
+      letter-spacing: 2px;
       text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
-      transition: opacity 0.2s, transform 0.1s;
+      transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
     }
 
     button {
       background: #00e5ff;
-      color: #020b24;
+      color: #000b29;
       border: none;
-      margin-bottom: 12px;
+      box-shadow: 5px 5px 0 #003cff;
+      margin-bottom: 14px;
     }
 
     button:active, .btn-key:active {
-      transform: scale(0.98);
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 #003cff;
     }
 
     button:disabled {
@@ -125,15 +168,18 @@
     }
 
     .btn-key {
-      background: rgba(1, 8, 24, 0.4);
+      background: rgba(0, 9, 31, 0.75);
       color: #edff45;
-      border: 1px dashed #edff45;
+      border: 2px dashed #edff45;
+      box-shadow: 5px 5px 0 rgba(237, 255, 69, 0.25);
     }
 
     .status {
       min-height: 18px;
       font-size: 12px;
-      margin-top: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
+      margin-top: 16px;
       color: #ff6b81;
     }
 
@@ -143,26 +189,29 @@
   </style>
 </head>
 <body>
-  <div class="card" id="card">
-    <h1>HYDEA</h1>
-    <p class="subtitle">Masukkan key akses untuk membuka katalog</p>
+  <div class="p3-wrapper">
+    <div class="badge">DARK HOUR // LOCKED</div>
+    <div class="card" id="card">
+      <h1>HYDEA</h1>
+      <p class="subtitle">Masukkan key untuk akses</p>
 
-    <form id="unlockForm">
-      <input
-        type="text"
-        id="pwInput"
-        placeholder="Tempel Key / Password..."
-        autocomplete="off"
-        required
-      />
-      <button type="submit" id="unlockBtn">Unlock</button>
-    </form>
+      <form id="unlockForm">
+        <input
+          type="text"
+          id="pwInput"
+          placeholder="TEMPEL KEY / PASSWORD..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="unlockBtn">UNLOCK</button>
+      </form>
 
-    <a class="btn-key" href="/api/key" target="_blank" rel="noopener">
-      Get Key (5 Menit)
-    </a>
+      <a class="btn-key" href="/api/key" target="_blank" rel="noopener">
+        GET KEY (5 MENIT)
+      </a>
 
-    <p class="status" id="status"></p>
+      <p class="status" id="status"></p>
+    </div>
   </div>
 
   <script>
@@ -182,7 +231,7 @@
 
       card.classList.remove('error', 'success');
       statusEl.className = 'status';
-      statusEl.textContent = 'Memeriksa...';
+      statusEl.textContent = 'MEMERIKSA...';
       unlockBtn.disabled = true;
 
       try {
@@ -197,18 +246,18 @@
         if (res.ok && data.ok) {
           card.classList.add('success');
           statusEl.classList.add('ok');
-          statusEl.textContent = 'Akses diterima! Membuka katalog...';
+          statusEl.textContent = 'AKSES DITERIMA!';
           sessionStorage.setItem('hydea_unlocked', 'true');
           setTimeout(() => {
             window.location.href = REDIRECT_URL;
           }, 600);
         } else {
           card.classList.add('error');
-          statusEl.textContent = data.error || 'Key salah atau sudah kedaluwarsa.';
+          statusEl.textContent = data.error || 'KEY SALAH ATAU KEDALUWARSA.';
         }
       } catch (err) {
         card.classList.add('error');
-        statusEl.textContent = 'Gagal terhubung ke server.';
+        statusEl.textContent = 'GAGAL TERHUBUNG KE SERVER.';
       } finally {
         unlockBtn.disabled = false;
       }
