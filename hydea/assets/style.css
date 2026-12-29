@@ -53,6 +53,175 @@ img {
 }
 
 /* =========================================================
+   UTILITAS — PENYEMBUNYIAN ELEMEN (WAJIB!)
+   ========================================================= */
+.is-hidden {
+  display: none !important;
+}
+
+.site-gate,
+.agegate {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.96);
+  padding: 20px;
+}
+
+.site-gate.is-done,
+.agegate.is-hidden {
+  display: none !important;
+}
+
+.site-gate-inner,
+.agegate-inner {
+  text-align: center;
+  max-width: 400px;
+  width: 100%;
+}
+
+.site-gate-brand,
+.agegate-brand {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 900;
+  font-style: italic;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  line-height: 1.2;
+}
+
+.site-gate-brand em,
+.agegate-brand em {
+  color: var(--accent);
+  font-style: italic;
+  text-shadow: 0 0 12px rgba(237,255,69,0.65);
+}
+
+.site-gate-text,
+.agegate-text {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin-bottom: 24px;
+}
+
+.site-gate-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(0, 12, 36, 0.9);
+  border: 1.5px solid var(--border-soft);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  text-align: center;
+  outline: none;
+  margin-bottom: 12px;
+  border-radius: 8px;
+}
+
+.site-gate-input:focus {
+  border-color: var(--accent);
+}
+
+.site-gate-btn {
+  width: 100%;
+  padding: 14px 20px;
+  background: var(--accent);
+  color: var(--accent-blue);
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.15s ease;
+}
+
+.site-gate-btn:hover {
+  transform: translateY(-2px);
+}
+
+.site-gate-error {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #ff6b81;
+  min-height: 16px;
+}
+
+.site-gate-intro {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+  z-index: 10;
+}
+
+.site-gate-intro.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.site-gate-intro img {
+  max-width: 100%;
+  height: auto;
+}
+
+.site-gate-form.is-waiting {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.agegate-btns {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.agegate-btn {
+  flex: 1;
+  max-width: 140px;
+  padding: 12px 20px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.agegate-btn.ok {
+  background: var(--accent);
+  color: var(--accent-blue);
+  border: none;
+}
+
+.agegate-btn.ok:hover {
+  transform: translateY(-2px);
+}
+
+.agegate-btn.cancel {
+  background: transparent;
+  color: var(--text-main);
+  border: 1px solid var(--text-muted);
+}
+
+.agegate-btn.cancel:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================================
    SHELL & TOPBAR
    ========================================================= */
 .hermes-shell {
@@ -412,6 +581,7 @@ img {
    ========================================================= */
 .game-page {
   padding: 60px 16px 20px;
+  position: relative;
 }
 
 .game-back {
@@ -422,6 +592,7 @@ img {
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 700;
+  z-index: 10;
 }
 
 .game-container {
@@ -561,204 +732,4 @@ img {
   transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
-.modal.is-open {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 480px;
-  max-height: 85vh;
-  overflow-y: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--border-strong);
-  border-radius: 16px;
-  padding: 24px;
-}
-
-.modal-close {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  background: transparent;
-  border: none;
-  color: var(--text-main);
-  font-size: 24px;
-  cursor: pointer;
-}
-
-.modal-card h3 {
-  font-family: var(--font-serif);
-  font-size: 26px;
-  font-weight: 900;
-  font-style: italic;
-  color: var(--accent);
-  margin-bottom: 14px;
-}
-
-.modal-card p {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  color: var(--text-main);
-  white-space: pre-line;
-  text-align: justify;
-  line-height: 1.6;
-}
-
-/* =========================================================
-   HALAMAN PENCARIAN (cari.html)
-   ========================================================= */
-.search-hero {
-  margin-bottom: 18px;
-}
-
-.search-kicker {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--accent);
-  margin-bottom: 4px;
-}
-
-.search-hero h1 {
-  font-family: var(--font-serif);
-  font-size: 28px;
-  font-style: italic;
-  color: var(--text-main);
-  margin-bottom: 4px;
-}
-
-.search-hero p {
-  font-size: 12px;
-  color: var(--text-muted);
-}
-
-.search-box-wrap {
-  position: relative;
-  display: flex;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.search-box-icon {
-  position: absolute;
-  left: 14px;
-  width: 18px;
-  height: 18px;
-  stroke: var(--text-muted);
-  fill: none;
-  stroke-width: 1.9;
-  pointer-events: none;
-}
-
-.search-input-lg {
-  width: 100%;
-  padding: 13px 50px 13px 42px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 12px;
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  outline: none;
-}
-
-.search-input-lg:focus {
-  border-color: var(--accent);
-}
-
-.search-go-btn {
-  position: absolute;
-  right: 8px;
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent);
-  color: var(--accent-blue);
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.search-go-btn svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  fill: none;
-  stroke-width: 2.2;
-}
-
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.chip-label {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.chip-btn {
-  padding: 7px 12px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
-  border-radius: 999px;
-  color: var(--text-main);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.chip-btn.is-active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-blue);
-}
-
-.recent-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 14px 0 8px;
-}
-
-.recent-head span {
-  font-size: 11px;
-  color: var(--text-muted);
-}
-
-.recent-clear {
-  background: transparent;
-  border: none;
-  color: var(--text-muted);
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.recent-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 14px;
-}
-
-.filter-sort-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-.filter-toggle-btn {
-  padding: 9px 14px;
-  border-radius: 10px;
-  background: var(--bg-card);
-  border: 1px solid var(--border-soft);
+.modal
