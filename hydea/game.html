@@ -13,284 +13,320 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/style.css?v=5" />
+  <link rel="stylesheet" href="assets/drawer.css?v=1" />
   <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { padding-bottom: 92px; }
+    .dg-wrap { max-width: 760px; margin: 0 auto; }
 
-    html, body {
-      min-height: 100vh;
-      background-color: #0000f2;
-      background-image: url('https://cdn.phototourl.com/anon/2026-12-13-546dd5ec-9b22-4c3c-a9d5-de28507c14fe.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      color: #f5f5f5;
-      font-family: 'Courier Prime', 'Courier New', monospace;
-      -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
+    .topbar-icon-group { display: flex; align-items: center; gap: 6px; }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: linear-gradient(135deg, rgba(0, 0, 50, 0.78) 0%, rgba(0, 0, 15, 0.92) 100%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .agegate {
-      position: fixed;
-      inset: 0;
-      z-index: 9999999;
-      background: #000;
+    /* Breadcrumb */
+    .dg-breadcrumb {
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .agegate.is-hidden { display: none !important; }
-    .agegate-inner { max-width: 360px; width: 100%; text-align: center; }
-    .agegate-brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 40px;
-      font-weight: 900;
-      font-style: italic;
-      line-height: 1.05;
-      margin-bottom: 24px;
-    }
-    .agegate-brand em { color: #edff45; font-style: italic; text-shadow: 0 0 14px rgba(237,255,69,0.7); }
-    .agegate-text {
-      color: rgba(245, 245, 245, 0.78);
-      font-size: 12px;
-      line-height: 1.7;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
-      font-weight: 700;
-    }
-    .agegate-btns { display: flex; gap: 14px; justify-content: center; }
-    .agegate-btn {
-      min-width: 110px;
-      padding: 14px 22px;
-      font-family: 'Courier Prime', monospace;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      border: 2px solid;
-      cursor: pointer;
-    }
-    .agegate-btn.ok { background: #edff45; border-color: #edff45; color: #0000f2; }
-    .agegate-btn.cancel { background: transparent; border-color: rgba(245,245,245,0.35); color: #f5f5f5; }
-
-    .game-page {
-      position: relative;
-      z-index: 2;
-      min-height: 100vh;
-      padding: 80px 20px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .game-back {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      z-index: 40;
+      gap: 8px;
       font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #f5f5f5;
-      text-decoration: none;
-      padding: 9px 15px;
-      background: rgba(14, 15, 36, 0.85);
-      border: 1px solid rgba(237, 255, 69, 0.55);
+      color: #a5a5c7;
+      margin-bottom: 14px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
     }
+    .dg-breadcrumb a { color: #a5a5c7; text-decoration: none; }
+    .dg-breadcrumb a:hover { color: #edff45; }
+    .dg-breadcrumb span:last-child { color: #f5f5f5; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
 
-    .game-container {
+    /* Hero Card */
+    .dg-hero {
+      background: rgba(14, 15, 36, 0.92);
+      border: 1px solid rgba(237, 255, 69, 0.25);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .dg-banner {
+      position: relative;
       width: 100%;
-      max-width: 380px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      aspect-ratio: 16 / 9;
+      background: #0d0e22;
+      overflow: hidden;
     }
-
-    .game-code-badge {
+    .dg-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.75);
+    }
+    .dg-hero-body {
+      position: relative;
+      display: flex;
+      gap: 14px;
+      padding: 0 16px 18px;
+      margin-top: -54px;
+      align-items: flex-end;
+    }
+    .dg-cover {
+      flex-shrink: 0;
+      width: 96px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      border: 2px solid #edff45;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
+      object-fit: cover;
+      background: #13142e;
+    }
+    @media (min-width: 640px) {
+      .dg-cover { width: 120px; }
+      .dg-hero-body { margin-top: -68px; padding: 0 22px 22px; gap: 18px; }
+    }
+    .dg-hero-info { flex: 1; min-width: 0; padding-top: 58px; }
+    .dg-status-badge {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #edff45;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(237, 255, 69, 0.4);
-      margin-bottom: 14px;
-    }
-
-    .game-code-dot {
-      width: 6px;
-      height: 6px;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 6px;
       background: #edff45;
-      border-radius: 50%;
-    }
-
-    .game-tl-pill {
-      display: inline-block;
-      padding: 6px 16px;
-      background: rgba(237, 255, 69, 0.15);
-      border: 1px solid #edff45;
-      color: #edff45;
-      border-radius: 50px;
-      font-size: 10px;
+      color: #0000f2;
+      font-size: 9px;
       font-weight: 700;
-      letter-spacing: 0.15em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
-      margin-bottom: 14px;
-      box-shadow: 0 0 15px rgba(237, 255, 69, 0.2);
+      margin-bottom: 8px;
     }
-
-    .game-cover-box {
-      width: 240px;
-      max-width: 100%;
-      margin: 0 auto 14px;
-      border-radius: 12px;
-      border: 2px solid rgba(237, 255, 69, 0.4);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
-      overflow: hidden;
-      background: #17182d;
-    }
-
-    .game-watermark {
-      background: rgba(237, 255, 69, 0.14);
-      color: #edff45;
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      text-align: center;
-      padding: 5px 6px;
-      border-bottom: 1px solid rgba(237, 255, 69, 0.35);
-    }
-
-    .game-cover { width: 100%; height: auto; display: block; pointer-events: none; }
-
-    .game-title {
+    .dg-title {
       font-family: 'Playfair Display', serif;
-      font-size: 22px;
+      font-size: clamp(20px, 5vw, 28px);
       font-weight: 900;
       font-style: italic;
       line-height: 1.15;
-      color: #f5f5f5;
-      text-align: center;
-      margin: 0 auto 6px;
-      text-shadow: 0 2px 12px rgba(0,0,0,0.8);
+      color: #ffffff;
+      margin-bottom: 10px;
     }
-
-    .game-meta {
+    .dg-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+    .dg-tag {
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(245, 245, 245, 0.16);
       font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #edff45;
-      text-align: center;
-      margin: 0 auto 18px;
+      color: #e4e4f5;
     }
 
-    .game-pw-box {
-      margin-bottom: 16px;
-      padding: 8px 16px;
-      background: rgba(237, 255, 69, 0.08);
-      border: 1px dashed rgba(237, 255, 69, 0.45);
+    /* Quick Spec Grid 2x2 */
+    .dg-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: rgba(14, 15, 36, 0.92);
+      border: 1px solid rgba(237, 255, 69, 0.22);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .dg-spec-cell {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(245, 245, 245, 0.08);
+      border-right: 1px solid rgba(245, 245, 245, 0.08);
+    }
+    .dg-spec-cell:nth-child(2n) { border-right: none; }
+    .dg-spec-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .dg-spec-label {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #a5a5c7;
+      margin-bottom: 6px;
+    }
+    .dg-spec-val { font-size: 15px; font-weight: 700; color: #f5f5f5; }
+    .dg-lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(237, 255, 69, 0.14);
+      border: 1px solid rgba(237, 255, 69, 0.45);
+      color: #edff45;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Tabs */
+    .dg-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid rgba(245, 245, 245, 0.12);
+      margin-bottom: 20px;
+    }
+    .dg-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 12px 6px;
+      color: #a5a5c7;
+      font-family: 'Courier Prime', monospace;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .game-pw-value { color: #edff45; }
+    .dg-tab.is-active { color: #edff45; border-bottom-color: #edff45; }
 
-    .game-links {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    /* Sections */
+    .dg-section { margin-bottom: 26px; }
+    .dg-section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: #f5f5f5;
+      margin-bottom: 12px;
+    }
+    .dg-about-text {
+      font-size: 13px;
+      line-height: 1.75;
+      color: #d6d6ec;
+      text-align: justify;
+      white-space: pre-line;
     }
 
-    .btn-primary {
+    /* Tabel Informasi Game */
+    .dg-info-table {
+      background: rgba(14, 15, 36, 0.85);
+      border: 1px solid rgba(237, 255, 69, 0.18);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .dg-info-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(245, 245, 245, 0.08);
+      font-size: 12px;
+    }
+    .dg-info-row:last-child { border-bottom: none; }
+    .dg-info-key { color: #a5a5c7; }
+    .dg-info-val { color: #f5f5f5; font-weight: 700; text-align: right; }
+
+    /* Action Buttons */
+    .dg-action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(14, 15, 36, 0.88);
+      border: 1px solid rgba(237, 255, 69, 0.22);
+      border-radius: 12px;
+      color: #f5f5f5;
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+    .dg-action-card:hover { border-color: #edff45; color: #edff45; }
+
+    /* PW Box */
+    .dg-pw-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(237, 255, 69, 0.08);
+      border: 1px dashed rgba(237, 255, 69, 0.5);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .dg-pw-box span:last-child { color: #edff45; }
+
+    /* Mungkin Kamu Suka */
+    .kc-row {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+    .kc-row::-webkit-scrollbar { display: none; }
+    .kc-card-wrap { flex: 0 0 140px; }
+    .kc-card {
+      position: relative;
+      display: block;
+      aspect-ratio: 3 / 4;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(237, 255, 69, 0.22);
+      background: #13142e;
+      text-decoration: none;
+    }
+    .kc-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .kc-card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(5, 6, 20, 0.95) 0%, transparent 65%);
+      display: flex;
+      align-items: flex-end;
+      padding: 10px;
+    }
+    .kc-card-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Sticky Bottom Download Bar */
+    .dg-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(10, 11, 26, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(237, 255, 69, 0.28);
+    }
+    .dg-sticky-meta { flex-shrink: 0; }
+    .dg-sticky-meta small { display: block; font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase; color: #a5a5c7; }
+    .dg-sticky-meta strong { font-size: 13px; color: #f5f5f5; }
+    .dg-sticky-btn {
+      flex: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: 18px 24px;
-      background-color: #edff45;
+      gap: 8px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: #edff45;
       color: #0000f2;
       font-family: 'Courier Prime', monospace;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       text-decoration: none;
-      border: 2px solid #edff45;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: none;
       cursor: pointer;
-      transition: all 0.25s ease;
     }
-    .btn-primary:hover, .btn-primary:active {
-      background-color: #0000f2;
-      color: #edff45;
-    }
+    .dg-sticky-btn:hover { background: #fff; }
 
-    .btn-secondary {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      margin-top: 14px;
-      padding: 15px 24px;
-      background-color: transparent;
-      color: #f5f5f5;
-      font-family: 'Courier Prime', monospace;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border: 1px solid rgba(245, 245, 245, 0.4);
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-    .btn-secondary:hover, .btn-secondary:active {
-      background-color: rgba(237, 255, 69, 0.08);
-      border-color: #edff45;
-      color: #edff45;
-    }
-
-    .game-bottom-nav {
-      display: flex;
-      flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      gap: 28px;
-      margin-top: 28px;
-      padding-top: 18px;
-      border-top: 1px solid rgba(245, 245, 245, 0.14);
-      width: 100%;
-    }
-    .game-bottom-item {
-      color: rgba(245, 245, 245, 0.72);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .game-bottom-item:hover { color: #edff45; }
-
-    .modal {
+    /* Modal Pilihan Link Download */
+    .dl-modal {
       position: fixed;
       inset: 0;
       z-index: 99999;
@@ -298,145 +334,201 @@
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0, 0, 15, 0.78);
+      background: rgba(0, 0, 12, 0.8);
       backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
     }
-    .modal.is-open { display: flex; }
-    .modal-card {
-      position: relative;
-      max-width: 440px;
+    .dl-modal.is-open { display: flex; }
+    .dl-modal-card {
       width: 100%;
-      max-height: 82vh;
-      overflow-y: auto;
-      background: rgba(0, 0, 30, 0.96);
-      border: 1px solid rgba(237, 255, 69, 0.45);
-      padding: 32px 26px;
-      color: #f5f5f5;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+      max-width: 400px;
+      background: #0d0e22;
+      border: 1px solid #edff45;
+      border-radius: 16px;
+      padding: 24px 20px;
+      position: relative;
     }
-    .modal-card h3 {
-      font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      font-style: italic;
-      font-weight: 900;
-      color: #edff45;
-      margin-bottom: 14px;
-    }
-    .modal-card p {
-      font-size: 13px;
-      line-height: 1.65;
-      color: rgba(245, 245, 245, 0.88);
-      text-align: justify;
-      white-space: pre-line;
-    }
-    .modal-close {
+    .dl-modal-close {
       position: absolute;
-      top: 10px;
-      right: 12px;
-      background: transparent;
+      top: 12px;
+      right: 14px;
+      background: none;
       border: none;
       color: #f5f5f5;
       font-size: 24px;
       cursor: pointer;
     }
-
-    .hermes-footer {
-      margin-top: 24px;
-      font-size: 10px;
-      color: rgba(245, 245, 245, 0.45);
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-align: center;
+    .dl-modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      font-style: italic;
+      color: #edff45;
+      margin-bottom: 14px;
     }
+    .dl-link-list { display: flex; flex-direction: column; gap: 10px; }
   </style>
 </head>
 <body>
-
-  <div class="agegate" id="ageGate">
-    <div class="agegate-inner">
-      <div class="agegate-brand">hydea<br>last of <em>kitty</em></div>
-      <p class="agegate-text">
-        SITUS INI MENGANDUNG KONTEN DEWASA.<br />
-        KAMU HARUS BERUSIA 18+ UNTUK MELANJUTKAN.
-      </p>
-      <div class="agegate-btns">
-        <button type="button" class="agegate-btn ok" id="ageOk">OK</button>
-        <button type="button" class="agegate-btn cancel" id="ageCancel">CANCEL</button>
+  <div class="hermes-shell">
+    <header class="hermes-topbar">
+      <button type="button" class="icon-btn" id="menuOpenBtn" aria-label="Buka menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a href="index.html" class="hermes-brand">hydea <em>kitty</em></a>
+      <div class="topbar-icon-group">
+        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Notifikasi">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </a>
+        <a href="cari.html" class="icon-btn" aria-label="Cari game">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </a>
       </div>
+    </header>
+
+    <main class="hermes-main">
+      <div class="dg-wrap">
+        <!-- Breadcrumb -->
+        <nav class="dg-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>›</span>
+          <span id="bcTitle">Memuat...</span>
+        </nav>
+
+        <!-- Hero -->
+        <section class="dg-hero">
+          <div class="dg-banner">
+            <img id="heroBanner" src="" alt="" />
+          </div>
+          <div class="dg-hero-body">
+            <img id="heroCover" src="" alt="" class="dg-cover" />
+            <div class="dg-hero-info">
+              <div id="heroBadgeWrap"></div>
+              <h1 class="dg-title" id="heroTitle">Memuat...</h1>
+              <div class="dg-tags" id="heroTags"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Spec 2x2 -->
+        <section class="dg-spec-grid">
+          <div class="dg-spec-cell">
+            <div class="dg-spec-label">Versi Game</div>
+            <div class="dg-spec-val" id="specVersion">v1.0</div>
+          </div>
+          <div class="dg-spec-cell">
+            <div class="dg-spec-label">Bahasa</div>
+            <div><span class="dg-lang-pill" id="specLang">Indonesia</span></div>
+          </div>
+          <div class="dg-spec-cell">
+            <div class="dg-spec-label">Ukuran Game</div>
+            <div class="dg-spec-val" id="specSize">—</div>
+          </div>
+          <div class="dg-spec-cell">
+            <div class="dg-spec-label">Platform</div>
+            <div class="dg-spec-val" id="specPlatform">Android / PC</div>
+          </div>
+        </section>
+
+        <!-- Tabs -->
+        <div class="dg-tabs">
+          <button type="button" class="dg-tab is-active" data-target="secTentang">Tentang</button>
+          <button type="button" class="dg-tab" data-target="secInfo">Informasi</button>
+          <button type="button" class="dg-tab" data-target="secRekomendasi">Lainnya</button>
+        </div>
+
+        <!-- Tentang Game -->
+        <section class="dg-section" id="secTentang">
+          <h2 class="dg-section-title">Tentang Game</h2>
+          <div id="pwInlineWrap"></div>
+          <p class="dg-about-text" id="aboutText">Memuat deskripsi...</p>
+        </section>
+
+        <!-- Informasi Game -->
+        <section class="dg-section" id="secInfo">
+          <h2 class="dg-section-title">Informasi Game</h2>
+          <div class="dg-info-table">
+            <div class="dg-info-row"><span class="dg-info-key">Kode Game</span><span class="dg-info-val" id="infoCode">—</span></div>
+            <div class="dg-info-row"><span class="dg-info-key">Versi Game</span><span class="dg-info-val" id="infoVersion">v1.0</span></div>
+            <div class="dg-info-row"><span class="dg-info-key">Platform</span><span class="dg-info-val" id="infoPlatform">Android / Windows</span></div>
+            <div class="dg-info-row"><span class="dg-info-key">Bahasa</span><span class="dg-info-val" id="infoLang">Indonesia</span></div>
+            <div class="dg-info-row"><span class="dg-info-key">Ukuran File</span><span class="dg-info-val" id="infoSize">—</span></div>
+            <div class="dg-info-row"><span class="dg-info-key">Status Game</span><span class="dg-info-val" id="infoStatus">Hydea Key</span></div>
+          </div>
+
+          <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="dg-action-card">
+            <span>Laporkan Masalah</span><span>›</span>
+          </a>
+          <button type="button" class="dg-action-card" id="shareBtn">
+            <span id="shareBtnText">Bagikan Game</span><span>›</span>
+          </button>
+        </section>
+
+        <!-- Mungkin Kamu Suka -->
+        <section class="dg-section" id="secRekomendasi">
+          <h2 class="dg-section-title">Mungkin Kamu Suka</h2>
+          <div class="kc-row" id="recRow"></div>
+        </section>
+
+        <footer class="hermes-footer">&copy; 2026 hydea last of kitty</footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- Sticky Bottom Bar -->
+  <div class="dg-sticky-bar">
+    <div class="dg-sticky-meta">
+      <small>Versi Game</small>
+      <strong id="stickyVersion">v1.0</strong>
+    </div>
+    <button type="button" class="dg-sticky-btn" id="openDlBtn">
+      <span>↓ Download Game</span>
+      <span>›</span>
+    </button>
+  </div>
+
+  <!-- Modal Pilihan Download -->
+  <div class="dl-modal" id="dlModal" aria-hidden="true">
+    <div class="dl-modal-card">
+      <button type="button" class="dl-modal-close" id="dlModalClose">×</button>
+      <div class="dl-modal-title">Pilih Link Download</div>
+      <div id="dlPwWrap"></div>
+      <div class="dl-link-list" id="dlLinkList"></div>
     </div>
   </div>
 
-  <main class="game-page">
-    <a href="index.html" class="game-back">← Katalog</a>
-
-    <div class="game-container" id="gameContainer">
-      <div class="game-code-badge">
-        <span class="game-code-dot"></span>
-        <span id="gameCodeText">MEMUAT...</span>
-      </div>
-
-      <div id="gameTlWrap"></div>
-
-      <div class="game-cover-box" oncontextmenu="return false;">
-        <div class="game-watermark">HYDEA LAST OF KITTY</div>
-        <img id="gameCover" src="" alt="" class="game-cover" />
-      </div>
-
-      <h1 class="game-title" id="gameTitle">Memuat...</h1>
-      <div class="game-meta" id="gameMeta"></div>
-
-      <div id="gamePwWrap"></div>
-      <div class="game-links" id="gameLinks"></div>
-
-      <button type="button" class="btn-secondary" id="aboutBtn">About Game</button>
-
-      <nav class="game-bottom-nav">
-        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="game-bottom-item">Saluran Resmi</a>
-        <a href="https://youtube.com/shorts/ffDz8Ny_WS4?si=saoiK-9pvM3xG_rD" target="_blank" rel="noopener noreferrer" class="game-bottom-item">Tutorial Download</a>
-      </nav>
-    </div>
-
-    <footer class="hermes-footer">&copy; 2026 hydea last of kitty</footer>
-  </main>
-
-  <div class="modal" id="aboutModal" aria-hidden="true">
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Tutup">×</button>
-      <h3 id="modalTitle"></h3>
-      <p id="modalAbout"></p>
-    </div>
-  </div>
-
+  <script src="assets/drawer.js?v=1"></script>
   <script>
     (function () {
-      const ageGate = document.getElementById('ageGate');
-      document.getElementById('ageOk').addEventListener('click', () => ageGate.classList.add('is-hidden'));
-      document.getElementById('ageCancel').addEventListener('click', () => { window.location.href = 'https://www.google.com/'; });
-
-      document.addEventListener('contextmenu', e => e.preventDefault());
-      document.addEventListener('dragstart', e => e.preventDefault());
-
-      const aboutModal = document.getElementById('aboutModal');
-      const aboutBtn = document.getElementById('aboutBtn');
-      const modalClose = document.getElementById('modalClose');
-
-      function closeModal() {
-        aboutModal.classList.remove('is-open');
-        aboutModal.setAttribute('aria-hidden', 'true');
-      }
-
-      aboutBtn.addEventListener('click', () => {
-        aboutModal.classList.add('is-open');
-        aboutModal.setAttribute('aria-hidden', 'false');
+      // Smooth scroll tabs
+      document.querySelectorAll('.dg-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.dg-tab').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          const el = document.getElementById(btn.dataset.target);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
-      modalClose.addEventListener('click', closeModal);
-      aboutModal.addEventListener('click', e => { if (e.target === aboutModal) closeModal(); });
-      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+      // Share Button
+      const shareBtn = document.getElementById('shareBtn');
+      const shareBtnText = document.getElementById('shareBtnText');
+      shareBtn.addEventListener('click', () => {
+        if (navigator.clipboard) {
+          navigator.clipboard.writeText(window.location.href).then(() => {
+            shareBtnText.textContent = 'Link berhasil disalin!';
+            setTimeout(() => { shareBtnText.textContent = 'Bagikan Game'; }, 1500);
+          });
+        }
+      });
+
+      // Modal Download
+      const dlModal = document.getElementById('dlModal');
+      document.getElementById('openDlBtn').addEventListener('click', () => dlModal.classList.add('is-open'));
+      document.getElementById('dlModalClose').addEventListener('click', () => dlModal.classList.remove('is-open'));
+      dlModal.addEventListener('click', e => { if (e.target === dlModal) dlModal.classList.remove('is-open'); });
 
       const params = new URLSearchParams(window.location.search);
       const qCode = (params.get('code') || '').toLowerCase();
-      const qSlug = (params.get('slug') || '').toLowerCase();
+      const qSlug = (params.get('slug') || params.get('game') || '').toLowerCase();
 
       fetch('games.json')
         .then(r => r.json())
@@ -447,62 +539,39 @@
           );
 
           if (!game) {
-            document.getElementById('gameCodeText').textContent = 'NOT FOUND';
-            document.getElementById('gameTitle').textContent = 'Game tidak ditemukan';
-            document.getElementById('gameMeta').textContent = 'Periksa kembali kode atau kembali ke katalog.';
-            aboutBtn.style.display = 'none';
+            document.getElementById('bcTitle').textContent = 'Tidak Ditemukan';
+            document.getElementById('heroTitle').textContent = 'Game tidak ditemukan';
+            document.getElementById('aboutText').textContent = 'Periksa kembali link atau kembali ke beranda.';
             return;
           }
 
           document.title = `${game.title} — hydea last of kitty`;
-          document.getElementById('gameCodeText').textContent = (game.code || '').toUpperCase();
-          document.getElementById('gameTitle').textContent = game.title;
-          document.getElementById('gameMeta').textContent = game.meta || '';
-          document.getElementById('gameCover').src = game.cover;
-          document.getElementById('gameCover').alt = game.title;
-          document.getElementById('modalTitle').textContent = game.title;
-          document.getElementById('modalAbout').textContent = game.about || 'Belum ada deskripsi untuk game ini.';
+          document.getElementById('bcTitle').textContent = game.title;
+          document.getElementById('heroTitle').textContent = game.title;
+          document.getElementById('heroBanner').src = game.cover || '';
+          document.getElementById('heroCover').src = game.cover || '';
+          document.getElementById('heroCover').alt = game.title;
+          document.getElementById('aboutText').textContent = game.about || 'Belum ada deskripsi untuk game ini.';
 
           if (game.tl) {
-            document.getElementById('gameTlWrap').innerHTML = `<span class="game-tl-pill">TL Indonesia</span>`;
+            document.getElementById('heroBadgeWrap').innerHTML = `<span class="dg-status-badge">✓ TL Indonesia</span>`;
           }
 
-          if (game.pw) {
-            const pwWrap = document.getElementById('gamePwWrap');
-            pwWrap.innerHTML = `
-              <div class="game-pw-box" id="pwCopyBox" title="Klik untuk menyalin password">
-                <span>PW : </span><span class="game-pw-value" id="pwCopyVal">${game.pw}</span>
-              </div>
-            `;
-            document.getElementById('pwCopyBox').addEventListener('click', function () {
-              navigator.clipboard.writeText(game.pw).then(() => {
-                const valEl = document.getElementById('pwCopyVal');
-                valEl.textContent = 'Copied!';
-                setTimeout(() => { valEl.textContent = game.pw; }, 1200);
-              });
-            });
-          }
+          const tags = (game.meta || '').split('•').map(t => t.trim()).filter(Boolean);
+          document.getElementById('heroTags').innerHTML = tags.map(t => `<span class="dg-tag">${t}</span>`).join('');
 
-          const linksWrap = document.getElementById('gameLinks');
-          if (Array.isArray(game.links) && game.links.length > 0) {
-            linksWrap.innerHTML = game.links.map(item => `
-              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>${item.label} →</span>
-              </a>
-            `).join('');
-          } else if (game.link) {
-            linksWrap.innerHTML = `
-              <a href="${game.link}" target="_blank" rel="noopener noreferrer" class="btn-primary">
-                <span>Buka Link →</span>
-              </a>
-            `;
-          }
-        })
-        .catch(() => {
-          document.getElementById('gameCodeText').textContent = 'ERROR';
-          document.getElementById('gameTitle').textContent = 'Gagal memuat data game';
-        });
-    })();
-  </script>
-</body>
-</html>
+          const version = game.version || 'v1.0';
+          const size = game.size || '—';
+          const platform = game.platform || 'Android / Windows';
+          const lang = game.tl ? 'Indonesia' : 'English / JP';
+
+          document.getElementById('specVersion').textContent = version;
+          document.getElementById('stickyVersion').textContent = version;
+          document.getElementById('infoVersion').textContent = version;
+          document.getElementById('specSize').textContent = size;
+          document.getElementById('infoSize').textContent = size;
+          document.getElementById('specPlatform').textContent = platform;
+          document.getElementById('infoPlatform').textContent = platform;
+          document.getElementById('specLang').textContent = lang;
+          document.getElementById('infoLang').textContent = lang;
+          document.getElement
