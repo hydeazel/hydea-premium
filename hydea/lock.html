@@ -16,19 +16,32 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      background: #020b24;
-      background-image: radial-gradient(circle at center, #071f5e 0%, #020b24 70%);
+      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #020b24;
       color: #f2f8ff;
       font-family: 'Courier New', Courier, monospace;
       padding: 20px;
+      position: relative;
+    }
+
+    /* Overlay tipis biar kotak & teks tetap jelas dibaca di atas GIF */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 11, 36, 0.45);
+      pointer-events: none;
     }
 
     .card {
+      position: relative;
+      z-index: 1;
       width: 100%;
       max-width: 380px;
-      background: rgba(5, 24, 69, 0.9);
+      background: rgba(5, 24, 69, 0.78);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 2px solid #00e5ff;
-      box-shadow: 0 0 24px rgba(0, 229, 255, 0.2);
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.25);
       padding: 32px 24px;
       text-align: center;
       transition: border-color 0.2s, box-shadow 0.2s;
@@ -60,14 +73,14 @@
 
     .subtitle {
       font-size: 12px;
-      opacity: 0.75;
+      opacity: 0.85;
       margin-bottom: 24px;
     }
 
     input {
       width: 100%;
       padding: 12px 14px;
-      background: #010818;
+      background: rgba(1, 8, 24, 0.85);
       border: 1px solid #00e5ff;
       color: #edff45;
       font-family: inherit;
@@ -78,7 +91,7 @@
     }
 
     input::placeholder {
-      color: rgba(242, 248, 255, 0.4);
+      color: rgba(242, 248, 255, 0.45);
     }
 
     button, .btn-key {
@@ -112,7 +125,7 @@
     }
 
     .btn-key {
-      background: transparent;
+      background: rgba(1, 8, 24, 0.4);
       color: #edff45;
       border: 1px dashed #edff45;
     }
@@ -145,15 +158,15 @@
       <button type="submit" id="unlockBtn">Unlock</button>
     </form>
 
-    <!-- Ganti href ini dengan link shortlink/iklan kamu nanti jika sudah dites -->
-    <a class="btn-key" href="/.netlify/functions/key" target="_blank" rel="noopener">
-  Get Key (5 Menit)
-</a>
+    <a class="btn-key" href="/api/key" target="_blank" rel="noopener">
+      Get Key (5 Menit)
+    </a>
+
     <p class="status" id="status"></p>
   </div>
 
   <script>
-    // Ubah ke 'katalog.html' jika file katalogmu sudah diganti namanya
+    // Sesuaikan dengan nama file katalogmu (misal 'katalog.html' atau 'index.html')
     const REDIRECT_URL = 'katalog.html';
 
     const form = document.getElementById('unlockForm');
@@ -173,7 +186,7 @@
       unlockBtn.disabled = true;
 
       try {
-        const res = await fetch('/.netlify/functions/check-pw', {
+        const res = await fetch('/api/check-pw', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ password })
