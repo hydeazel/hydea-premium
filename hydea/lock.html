@@ -3,439 +3,204 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akses Terkunci — hydea last of kitty</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
+  <title>HYDEA — Locked</title>
   <style>
-    :root {
-      --p3-navy: #020b24;
-      --p3-blue: #06215c;
-      --p3-cyan: #00e5ff;
-      --p3-cyan-glow: rgba(0, 229, 255, 0.45);
-      --p3-white: #f2f8ff;
-      --hydea-yellow: #edff45;
-      --p3-red: #ff3b5c;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      width: 100%;
-      height: 100%;
-      background: var(--p3-navy);
-      color: var(--p3-white);
-      font-family: 'Courier Prime', 'Courier New', monospace;
-      overflow: hidden;
+    body {
+      min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
+      background: #020b24;
+      background-image: radial-gradient(circle at center, #071f5e 0%, #020b24 70%);
+      color: #f2f8ff;
+      font-family: 'Courier New', Courier, monospace;
       padding: 20px;
     }
 
-    .p3-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background:
-        radial-gradient(circle at 80% 15%, rgba(0, 229, 255, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 15% 85%, rgba(0, 0, 242, 0.35) 0%, transparent 50%),
-        linear-gradient(135deg, #010818 0%, #051845 52%, #020d29 100%);
-      overflow: hidden;
-    }
-
-    .p3-bg::before {
-      content: "";
-      position: absolute;
-      inset: -40%;
-      background: repeating-linear-gradient(
-        -22deg,
-        transparent 0px,
-        transparent 58px,
-        rgba(0, 229, 255, 0.045) 58px,
-        rgba(0, 229, 255, 0.045) 60px
-      );
-      animation: p3-drift 22s linear infinite;
-    }
-
-    .p3-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.015) 0px,
-        rgba(255, 255, 255, 0.015) 1px,
-        transparent 1px,
-        transparent 4px
-      );
-      pointer-events: none;
-    }
-
-    @keyframes p3-drift {
-      from { transform: translateY(0); }
-      to { transform: translateY(120px); }
-    }
-
-    .p3-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: var(--p3-cyan);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .p3-flash.is-on { opacity: 0.9; }
-
-    .intro-screen {
-      position: fixed;
-      inset: 0;
-      z-index: 20;
-      background: #000000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: opacity 0.5s ease, visibility 0.5s ease;
-    }
-
-    .intro-screen.is-done {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .intro-screen img {
+    .card {
       width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-      pointer-events: none;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-
-    .intro-skip {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 25;
-      background: rgba(2, 11, 36, 0.72);
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      color: var(--p3-cyan);
-      font-family: 'Oswald', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 8px 16px;
-      transform: skewX(-10deg);
-      cursor: pointer;
-    }
-
-    .intro-screen.is-done .intro-skip { display: none; }
-
-    .lock-wrap {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 390px;
-      opacity: 0;
-      transform: translateX(-28px);
-      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .lock-wrap.is-show {
-      opacity: 1;
-      transform: translateX(0);
-    }
-
-    .p3-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--p3-cyan);
-      color: var(--p3-navy);
-      font-family: 'Oswald', sans-serif;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      transform: skewX(-10deg);
-      margin-bottom: -8px;
-      margin-left: 10px;
-      position: relative;
-      z-index: 3;
-      box-shadow: 0 0 18px var(--p3-cyan-glow);
-    }
-
-    .p3-kicker span {
-      display: inline-block;
-      transform: skewX(10deg);
-    }
-
-    .lock-card {
-      position: relative;
-      background: rgba(3, 14, 43, 0.88);
-      border: 2px solid var(--p3-cyan);
-      border-left: 8px solid var(--p3-cyan);
-      padding: 34px 26px 28px;
-      transform: skewX(-4deg);
-      box-shadow:
-        10px 12px 0 rgba(0, 229, 255, 0.16),
-        0 24px 50px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .lock-card-inner {
-      transform: skewX(4deg);
+      max-width: 380px;
+      background: rgba(5, 24, 69, 0.9);
+      border: 2px solid #00e5ff;
+      box-shadow: 0 0 24px rgba(0, 229, 255, 0.2);
+      padding: 32px 24px;
       text-align: center;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    .lock-brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 900;
-      font-style: italic;
-      line-height: 1.05;
-      color: var(--p3-white);
-      margin-bottom: 14px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    .card.success {
+      border-color: #00ffaa;
+      box-shadow: 0 0 32px rgba(0, 255, 170, 0.45);
     }
 
-    .lock-brand em {
-      color: var(--hydea-yellow);
-      font-style: italic;
-      text-shadow: 0 0 12px rgba(237, 255, 69, 0.65);
+    .card.error {
+      border-color: #ff3b5c;
+      box-shadow: 0 0 24px rgba(255, 59, 92, 0.35);
+      animation: shake 0.3s ease;
     }
 
-    .lock-text {
-      font-size: 11px;
-      line-height: 1.6;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(210, 232, 255, 0.78);
-      margin-bottom: 22px;
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
     }
 
-    .lock-input-wrap {
-      position: relative;
-      margin-bottom: 14px;
+    h1 {
+      font-size: 28px;
+      letter-spacing: 4px;
+      color: #00e5ff;
+      margin-bottom: 6px;
     }
 
-    .lock-input {
+    .subtitle {
+      font-size: 12px;
+      opacity: 0.75;
+      margin-bottom: 24px;
+    }
+
+    input {
       width: 100%;
-      padding: 14px 16px;
-      background: rgba(0, 12, 36, 0.9);
-      border: 1.5px solid rgba(0, 229, 255, 0.55);
-      border-bottom: 3px solid var(--p3-cyan);
-      color: var(--p3-white);
-      font-family: 'Courier Prime', monospace;
+      padding: 12px 14px;
+      background: #010818;
+      border: 1px solid #00e5ff;
+      color: #edff45;
+      font-family: inherit;
       font-size: 15px;
-      letter-spacing: 0.12em;
       text-align: center;
       outline: none;
-      transform: skewX(-6deg);
-      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+      margin-bottom: 14px;
     }
 
-    .lock-input:focus {
-      border-color: var(--hydea-yellow);
-      border-bottom-color: var(--hydea-yellow);
-      background: rgba(6, 33, 92, 0.7);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    input::placeholder {
+      color: rgba(242, 248, 255, 0.4);
     }
 
-    .lock-btn {
+    button, .btn-key {
+      display: block;
       width: 100%;
-      padding: 14px 20px;
-      background: var(--p3-cyan);
-      color: var(--p3-navy);
-      border: none;
-      font-family: 'Oswald', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 1px;
       text-transform: uppercase;
       cursor: pointer;
-      transform: skewX(-6deg);
-      box-shadow: 4px 5px 0 rgba(237, 255, 69, 0.85);
-      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.1s;
     }
 
-    .lock-btn:hover {
-      background: #4ef0ff;
-      transform: skewX(-6deg) translate(-2px, -2px);
-      box-shadow: 6px 7px 0 var(--hydea-yellow);
+    button {
+      background: #00e5ff;
+      color: #020b24;
+      border: none;
+      margin-bottom: 12px;
     }
 
-    .lock-btn:active {
-      transform: skewX(-6deg) translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--hydea-yellow);
+    button:active, .btn-key:active {
+      transform: scale(0.98);
     }
 
-    .lock-btn:disabled {
-      opacity: 0.65;
+    button:disabled {
+      opacity: 0.6;
       cursor: wait;
     }
 
-    .getkey-btn {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px 18px;
+    .btn-key {
       background: transparent;
-      color: var(--hydea-yellow);
-      border: 1.5px solid var(--hydea-yellow);
-      font-family: 'Oswald', sans-serif;
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      text-decoration: none;
-      text-align: center;
-      transform: skewX(-6deg);
-      transition: background 0.2s ease, color 0.2s ease;
+      color: #edff45;
+      border: 1px dashed #edff45;
     }
 
-    .getkey-btn:hover {
-      background: var(--hydea-yellow);
-      color: var(--p3-navy);
-    }
-
-    .lock-error {
+    .status {
       min-height: 18px;
+      font-size: 12px;
       margin-top: 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--p3-red);
+      color: #ff6b81;
     }
 
-    .p3-footer-tag {
-      margin-top: 16px;
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(0, 229, 255, 0.55);
-      text-align: right;
-      padding-right: 6px;
+    .status.ok {
+      color: #00ffaa;
     }
   </style>
 </head>
 <body>
+  <div class="card" id="card">
+    <h1>HYDEA</h1>
+    <p class="subtitle">Masukkan key akses untuk membuka katalog</p>
 
-  <div class="p3-bg"></div>
-  <div class="p3-flash" id="p3Flash"></div>
+    <form id="unlockForm">
+      <input
+        type="text"
+        id="pwInput"
+        placeholder="Tempel Key / Password..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="unlockBtn">Unlock</button>
+    </form>
 
-  <!-- INTRO GIF FULLSCREEN -->
-  <div class="intro-screen" id="introScreen">
-    <img id="introGif" src="https://www.image2url.com/r2/default/gifs/1798488666274-72146c65-b208-4878-89ff-97da5e72a701.gif" alt="HYDEA Intro" />
-    <button type="button" class="intro-skip" id="introSkip">Skip</button>
-  </div>
+    <!-- Ganti href ini dengan link shortlink/iklan kamu nanti jika sudah dites -->
+    <a class="btn-key" href="/.netlify/functions/generate-key" target="_blank" rel="noopener">
+      Get Key (5 Menit)
+    </a>
 
-  <!-- FORM PASSWORD TEMA PERSONA 3 -->
-  <div class="lock-wrap" id="lockWrap">
-    <div class="p3-kicker"><span>DARK HOUR // ACCESS</span></div>
-    <div class="lock-card">
-      <div class="lock-card-inner">
-        <div class="lock-brand">hydea<br>last of <em>kitty</em></div>
-        <p class="lock-text">Masukkan password atau key sementara untuk membuka akses.</p>
-        <div class="lock-input-wrap">
-          <input type="password" class="lock-input" id="pwInput" placeholder="PASSWORD / KEY" autocomplete="off" />
-        </div>
-        <button type="button" class="lock-btn" id="pwBtn">Unlock</button>
-        <a href="/.netlify/functions/generate-key" target="_blank" rel="noopener noreferrer" class="getkey-btn">Get Key</a>
-        <div class="lock-error" id="pwError"></div>
-      </div>
-    </div>
-    <div class="p3-footer-tag">HYDEA-GATE // 00:00</div>
+    <p class="status" id="status"></p>
   </div>
 
   <script>
-    (function () {
-      const SITE_KEY = 'hydea_site_unlocked';
-      const CHECK_PW_URL = '/.netlify/functions/check-pw';
-      const INTRO_DURATION_MS = 4000;
+    // Ubah ke 'katalog.html' jika file katalogmu sudah diganti namanya
+    const REDIRECT_URL = 'katalog.html';
 
-      const params = new URLSearchParams(window.location.search);
-      const nextUrl = params.get('next') || 'index.html';
+    const form = document.getElementById('unlockForm');
+    const pwInput = document.getElementById('pwInput');
+    const unlockBtn = document.getElementById('unlockBtn');
+    const statusEl = document.getElementById('status');
+    const card = document.getElementById('card');
 
-      const introScreen = document.getElementById('introScreen');
-      const introSkip = document.getElementById('introSkip');
-      const lockWrap = document.getElementById('lockWrap');
-      const p3Flash = document.getElementById('p3Flash');
-      const pwInput = document.getElementById('pwInput');
-      const pwBtn = document.getElementById('pwBtn');
-      const pwError = document.getElementById('pwError');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const password = pwInput.value.trim();
+      if (!password) return;
 
-      let introFinished = false;
+      card.classList.remove('error', 'success');
+      statusEl.className = 'status';
+      statusEl.textContent = 'Memeriksa...';
+      unlockBtn.disabled = true;
 
-      function showPassword() {
-        if (introFinished) return;
-        introFinished = true;
-        introScreen.classList.add('is-done');
-        lockWrap.classList.add('is-show');
-        setTimeout(function () { pwInput.focus(); }, 450);
-      }
+      try {
+        const res = await fetch('/.netlify/functions/check-pw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ password })
+        });
 
-      const timer = setTimeout(showPassword, INTRO_DURATION_MS);
+        const data = await res.json();
 
-      introSkip.addEventListener('click', function () {
-        clearTimeout(timer);
-        showPassword();
-      });
-
-      async function unlock() {
-        const val = pwInput.value.trim();
-        if (!val) {
-          pwError.textContent = 'MASUKKAN PASSWORD TERLEBIH DAHULU';
-          pwInput.focus();
-          return;
+        if (res.ok && data.ok) {
+          card.classList.add('success');
+          statusEl.classList.add('ok');
+          statusEl.textContent = 'Akses diterima! Membuka katalog...';
+          sessionStorage.setItem('hydea_unlocked', 'true');
+          setTimeout(() => {
+            window.location.href = REDIRECT_URL;
+          }, 600);
+        } else {
+          card.classList.add('error');
+          statusEl.textContent = data.error || 'Key salah atau sudah kedaluwarsa.';
         }
-
-        pwBtn.disabled = true;
-        pwBtn.textContent = 'CHECKING...';
-        pwError.textContent = '';
-
-        try {
-          const res = await fetch(CHECK_PW_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: val })
-          });
-          const data = await res.json();
-
-          if (res.ok && data.ok) {
-            localStorage.setItem(SITE_KEY, '1');
-            p3Flash.classList.add('is-on');
-            setTimeout(function () {
-              window.location.replace(nextUrl);
-            }, 260);
-          } else {
-            pwError.textContent = data.error ? data.error.toUpperCase() : 'ACCESS DENIED — KEY SALAH';
-            pwInput.focus();
-          }
-        } catch (err) {
-          pwError.textContent = 'ERROR — GAGAL TERHUBUNG KE SERVER';
-        } finally {
-          pwBtn.disabled = false;
-          pwBtn.textContent = 'Unlock';
-        }
+      } catch (err) {
+        card.classList.add('error');
+        statusEl.textContent = 'Gagal terhubung ke server.';
+      } finally {
+        unlockBtn.disabled = false;
       }
-
-      pwBtn.addEventListener('click', unlock);
-      pwInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') unlock();
-      });
-
-      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
-    })();
+    });
   </script>
 </body>
 </html>
