@@ -2,30 +2,20 @@
 <html lang="id">
 <head>
   <script>
-  if (localStorage.getItem('hydea_site_unlocked') !== '1') {
-    var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
-    window.location.replace('lock.html?next=' + next);
-  }
-</script>
+    if (localStorage.getItem('hydea_site_unlocked') !== '1') {
+      var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+      window.location.replace('lock.html?next=' + next);
+    }
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Detail Game — hydea last of kitty</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/style.css?v=3" />
 </head>
 <body>
-
-  <div class="site-gate is-hidden" id="siteGate">
-    <div class="site-gate-inner">
-      <div class="site-gate-brand">hydea<br>last of <em>kitty</em></div>
-      <p class="site-gate-text">Situs ini dilindungi password. Masukkan password untuk melanjutkan.</p>
-      <input type="password" class="site-gate-input" id="sitePwInput" placeholder="Masukkan password..." autocomplete="off" />
-      <button type="button" class="site-gate-btn" id="sitePwBtn">Buka</button>
-      <div class="site-gate-error" id="sitePwError"></div>
-    </div>
-  </div>
 
   <div class="agegate" id="ageGate">
     <div class="agegate-inner">
@@ -84,34 +74,7 @@
 
   <script>
     (function () {
-      const SITE_KEY = 'hydea_site_unlocked';
-      const SITE_PW = 'vl9Qx-mP2v-K7z!';
-
-      const siteGate = document.getElementById('siteGate');
       const ageGate = document.getElementById('ageGate');
-      const pwInput = document.getElementById('sitePwInput');
-      const pwBtn = document.getElementById('sitePwBtn');
-      const pwError = document.getElementById('sitePwError');
-
-      if (localStorage.getItem(SITE_KEY) !== '1') {
-        siteGate.classList.remove('is-hidden');
-        ageGate.classList.add('is-hidden');
-      }
-
-      function tryUnlock() {
-        if (pwInput.value === SITE_PW) {
-          localStorage.setItem(SITE_KEY, '1');
-          siteGate.classList.add('is-hidden');
-          ageGate.classList.remove('is-hidden');
-          pwError.textContent = '';
-        } else {
-          pwError.textContent = 'Password salah.';
-          pwInput.focus();
-        }
-      }
-
-      pwBtn.addEventListener('click', tryUnlock);
-      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
 
       document.getElementById('ageOk').addEventListener('click', () => {
         ageGate.classList.add('is-hidden');
