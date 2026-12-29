@@ -3,99 +3,248 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HYDEA // LOCKED</title>
+  <title>Akses Terkunci — hydea last of kitty</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --p3-navy: #020b24;
+      --p3-cyan: #00e5ff;
+      --p3-cyan-glow: rgba(0, 229, 255, 0.45);
+      --p3-white: #f2f8ff;
+      --hydea-yellow: #edff45;
+      --p3-red: #ff3b5c;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      min-height: 100vh;
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--p3-navy);
+      color: var(--p3-white);
+      font-family: 'Courier Prime', 'Courier New', monospace;
+      overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #000b29;
-      color: #ffffff;
-      font-family: 'Segoe UI', Impact, sans-serif;
       padding: 20px;
-      position: relative;
-      overflow: hidden;
     }
-    body::before {
-      content: '';
+
+    .p3-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #000b29;
+    }
+
+    .p3-bg::before {
+      content: "";
       position: fixed;
       inset: 0;
       background:
-        repeating-linear-gradient(-25deg, transparent, transparent 38px, rgba(0, 229, 255, 0.06) 38px, rgba(0, 229, 255, 0.06) 40px),
-        rgba(0, 11, 41, 0.48);
+        repeating-linear-gradient(-22deg, transparent 0px, transparent 58px, rgba(0, 229, 255, 0.06) 58px, rgba(0, 229, 255, 0.06) 60px),
+        rgba(1, 8, 24, 0.5);
       pointer-events: none;
     }
-    .p3-wrapper { position: relative; z-index: 1; width: 100%; max-width: 400px; transform: skewX(-6deg); }
-    .badge {
-      display: inline-block; background: #00e5ff; color: #000b29; font-weight: 900;
-      font-size: 11px; letter-spacing: 3px; padding: 6px 14px; margin-bottom: -10px;
-      margin-left: 14px; position: relative; z-index: 2; box-shadow: 4px 4px 0 #003cff; text-transform: uppercase;
+
+    .p3-flash {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: var(--p3-cyan);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
     }
-    .card {
-      background: rgba(1, 18, 66, 0.85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      border: 3px solid #00e5ff; box-shadow: 10px 10px 0 rgba(0, 60, 255, 0.65);
-      padding: 34px 26px 26px; text-align: center; position: relative; transition: border-color 0.2s, box-shadow 0.2s;
+    .p3-flash.is-on { opacity: 0.9; }
+
+    .lock-wrap {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 390px;
     }
-    .card.success { border-color: #00ffaa; box-shadow: 10px 10px 0 rgba(0, 255, 170, 0.55); }
-    .card.error { border-color: #ff2a5f; box-shadow: 10px 10px 0 rgba(255, 42, 95, 0.55); animation: shake 0.3s ease; }
-    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
-    h1 { font-size: 36px; font-weight: 900; font-style: italic; letter-spacing: 5px; color: #ffffff; text-shadow: 4px 4px 0 #003cff; margin-bottom: 6px; }
-    .subtitle { font-size: 11px; letter-spacing: 1.5px; color: #8ee8ff; text-transform: uppercase; margin-bottom: 24px; }
-    input {
-      width: 100%; padding: 14px 12px; background: rgba(0, 9, 31, 0.9);
-      border-left: 6px solid #edff45; border-top: 2px solid #00e5ff; border-right: 2px solid #00e5ff; border-bottom: 2px solid #00e5ff;
-      color: #edff45; font-family: 'Courier New', monospace; font-size: 15px; font-weight: 900; text-align: center; letter-spacing: 1px; outline: none; margin-bottom: 18px;
+
+    .p3-kicker {
+      display: inline-flex;
+      align-items: center;
+      background: var(--p3-cyan);
+      color: var(--p3-navy);
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      transform: skewX(-10deg);
+      margin-bottom: -8px;
+      margin-left: 10px;
+      position: relative;
+      z-index: 3;
+      box-shadow: 0 0 18px var(--p3-cyan-glow);
     }
-    input::placeholder { color: rgba(142, 232, 255, 0.45); font-weight: normal; }
-    button {
-      display: block; width: 100%; padding: 13px; font-size: 15px; font-weight: 900; font-style: italic;
-      letter-spacing: 2px; text-transform: uppercase; cursor: pointer; background: #00e5ff;
-      color: #000b29; border: none; box-shadow: 5px 5px 0 #003cff; transition: transform 0.1s, box-shadow 0.1s;
+
+    .p3-kicker span { display: inline-block; transform: skewX(10deg); }
+
+    .lock-card {
+      position: relative;
+      background: rgba(3, 14, 43, 0.88);
+      border: 2px solid var(--p3-cyan);
+      border-left: 8px solid var(--p3-cyan);
+      padding: 34px 26px 28px;
+      transform: skewX(-4deg);
+      box-shadow: 10px 12px 0 rgba(0, 229, 255, 0.16), 0 24px 50px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
-    button:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #003cff; }
-    .status { min-height: 18px; font-size: 12px; font-weight: bold; letter-spacing: 1px; margin-top: 16px; color: #ff6b81; }
-    .status.ok { color: #00ffaa; }
+
+    .lock-card-inner { transform: skewX(4deg); text-align: center; }
+
+    .lock-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 900;
+      font-style: italic;
+      line-height: 1.05;
+      color: var(--p3-white);
+      margin-bottom: 14px;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+    }
+
+    .lock-brand em {
+      color: var(--hydea-yellow);
+      font-style: italic;
+      text-shadow: 0 0 12px rgba(237, 255, 69, 0.65);
+    }
+
+    .lock-text {
+      font-size: 11px;
+      line-height: 1.6;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(210, 232, 255, 0.78);
+      margin-bottom: 22px;
+    }
+
+    .lock-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(0, 12, 36, 0.9);
+      border: 1.5px solid rgba(0, 229, 255, 0.55);
+      border-bottom: 3px solid var(--p3-cyan);
+      color: var(--p3-white);
+      font-family: 'Courier Prime', monospace;
+      font-size: 15px;
+      letter-spacing: 0.12em;
+      text-align: center;
+      outline: none;
+      transform: skewX(-6deg);
+      margin-bottom: 14px;
+    }
+
+    .lock-input:focus {
+      border-color: var(--hydea-yellow);
+      border-bottom-color: var(--hydea-yellow);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    }
+
+    .lock-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--p3-cyan);
+      color: var(--p3-navy);
+      border: none;
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transform: skewX(-6deg);
+      box-shadow: 4px 5px 0 rgba(237, 255, 69, 0.85);
+    }
+
+    .lock-btn:active {
+      transform: skewX(-6deg) translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--hydea-yellow);
+    }
+
+    .lock-error {
+      min-height: 18px;
+      margin-top: 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--p3-red);
+    }
+
+    .p3-footer-tag {
+      margin-top: 16px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(0, 229, 255, 0.55);
+      text-align: right;
+      padding-right: 6px;
+    }
   </style>
 </head>
 <body>
-  <div class="p3-wrapper">
-    <div class="badge">DARK HOUR // LOCKED</div>
-    <div class="card" id="card">
-      <h1>HYDEA</h1>
-      <p class="subtitle">Masukkan password untuk akses</p>
-      <form id="unlockForm">
-        <input type="password" id="pwInput" placeholder="MASUKKAN PASSWORD..." autocomplete="off" required />
-        <button type="submit" id="unlockBtn">UNLOCK</button>
-      </form>
-      <p class="status" id="status"></p>
+
+  <div class="p3-bg"></div>
+  <div class="p3-flash" id="p3Flash"></div>
+
+  <div class="lock-wrap">
+    <div class="p3-kicker"><span>DARK HOUR // ACCESS</span></div>
+    <div class="lock-card">
+      <div class="lock-card-inner">
+        <div class="lock-brand">hydea<br>last of <em>kitty</em></div>
+        <p class="lock-text">Masukkan password untuk membuka akses katalog.</p>
+        <input type="password" class="lock-input" id="pwInput" placeholder="PASSWORD" autocomplete="off" />
+        <button type="button" class="lock-btn" id="pwBtn">Unlock</button>
+        <div class="lock-error" id="pwError"></div>
+      </div>
     </div>
+    <div class="p3-footer-tag">HYDEA-GATE // 00:00</div>
   </div>
+
   <script>
-    const PASSWORD = 'bbs';
-    const REDIRECT_URL = '/index.html';
-    const form = document.getElementById('unlockForm');
-    const pwInput = document.getElementById('pwInput');
-    const statusEl = document.getElementById('status');
-    const card = document.getElementById('card');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = pwInput.value.trim();
-      card.classList.remove('error', 'success');
-      statusEl.className = 'status';
-      if (val === PASSWORD) {
-        card.classList.add('success');
-        statusEl.classList.add('ok');
-        statusEl.textContent = 'AKSES DITERIMA!';
-        localStorage.setItem('hydea_site_unlocked', '1');
-        setTimeout(() => { window.location.href = REDIRECT_URL; }, 400);
-      } else {
-        card.classList.add('error');
-        statusEl.textContent = 'PASSWORD SALAH.';
-        pwInput.focus();
+    (function () {
+      const SITE_KEY = 'hydea_site_unlocked';
+      const SITE_PW = 'vl9Qx-mP2v-K7z!'; // Ubah password di sini kalau mau
+
+      const params = new URLSearchParams(window.location.search);
+      const nextUrl = params.get('next') || 'index.html';
+
+      const p3Flash = document.getElementById('p3Flash');
+      const pwInput = document.getElementById('pwInput');
+      const pwBtn = document.getElementById('pwBtn');
+      const pwError = document.getElementById('pwError');
+
+      function unlock() {
+        if (pwInput.value.trim() === SITE_PW) {
+          localStorage.setItem(SITE_KEY, '1');
+          p3Flash.classList.add('is-on');
+          setTimeout(function () {
+            window.location.replace(nextUrl);
+          }, 260);
+        } else {
+          pwError.textContent = 'ACCESS DENIED — PASSWORD SALAH';
+          pwInput.focus();
+        }
       }
-    });
+
+      pwBtn.addEventListener('click', unlock);
+      pwInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') unlock();
+      });
+
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    })();
   </script>
 </body>
 </html>
