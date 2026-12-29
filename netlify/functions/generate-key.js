@@ -1,6 +1,6 @@
 import crypto from 'crypto';
 
-// Bebas ganti kata rahasia ini (asal sama dengan yang di check-pw.js)
+// Bebas ganti kata rahasia ini (asal sama persis dengan yang di check-pw.js)
 const SECRET = 'HYDEA-RAHASIA-2026';
 const KEY_TTL_MS = 5 * 60 * 1000; // 5 menit
 
