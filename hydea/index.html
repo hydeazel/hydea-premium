@@ -2,491 +2,208 @@
 <html lang="id">
 <head>
   <script>
-    if (localStorage.getItem('hydea_site_unlocked') !== '1') {
-      var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
-      window.location.replace('lock.html?next=' + next);
-    }
-  </script>
+  if (localStorage.getItem('hydea_site_unlocked') !== '1') {
+    var next = encodeURIComponent(window.location.pathname.split('/').pop() + window.location.search);
+    window.location.replace('lock.html?next=' + next);
+  }
+</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>hydea last of kitty — Katalog Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=5" />
-  <link rel="stylesheet" href="assets/drawer.css?v=1" />
-  <style>
-    /* Tambahan layout Home gaya Koycash — Tema Hydea */
-    body { padding-bottom: 72px; }
-    @media (min-width: 1024px) { body { padding-bottom: 0; } }
-
-    .topbar-icon-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    /* Section Header */
-    .kc-section { margin-bottom: 30px; }
-    .kc-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .kc-title {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(22px, 5vw, 28px);
-      font-weight: 900;
-      font-style: italic;
-      color: #f5f5f5;
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-    .kc-sub {
-      font-size: 12px;
-      color: #a5a5c7;
-      line-height: 1.4;
-    }
-    .kc-pill {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(14, 15, 36, 0.85);
-      border: 1px solid rgba(237, 255, 69, 0.3);
-      color: #f5f5f5;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-    }
-    .kc-pill:hover { border-color: #edff45; color: #edff45; }
-
-    /* Baris Kartu Horizontal Portrait */
-    .kc-row {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scroll-snap-type: x mandatory;
-      scrollbar-width: none;
-    }
-    .kc-row::-webkit-scrollbar { display: none; }
-
-    .kc-card-wrap {
-      flex: 0 0 142px;
-      scroll-snap-align: start;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    @media (min-width: 640px) { .kc-card-wrap { flex: 0 0 170px; } }
-    @media (min-width: 1024px) { .kc-card-wrap { flex: 0 0 190px; } }
-
-    .kc-card {
-      position: relative;
-      display: block;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(237, 255, 69, 0.25);
-      background: #13142e;
-      text-decoration: none;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .kc-card:hover { transform: translateY(-3px); border-color: #edff45; }
-    .kc-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .kc-card-overlay {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(to top, rgba(5, 6, 20, 0.95) 0%, rgba(5, 6, 20, 0.45) 45%, transparent 75%);
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      padding: 10px;
-    }
-    .kc-badge-tl {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 3px 7px;
-      border-radius: 999px;
-      background: #edff45;
-      color: #0000f2;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .kc-card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.2;
-      color: #ffffff;
-      margin-bottom: 6px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .kc-card-meta-pill {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      padding: 4px 6px;
-      border-radius: 6px;
-      background: rgba(10, 11, 28, 0.85);
-      border: 1px solid rgba(237, 255, 69, 0.45);
-      color: #edff45;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .kc-card-foot {
-      font-size: 10px;
-      color: #a5a5c7;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    /* Kotak "Baru Kamu Buka" kosong */
-    .recent-empty {
-      background: rgba(14, 15, 36, 0.86);
-      border: 1px solid rgba(237, 255, 69, 0.22);
-      border-radius: 14px;
-      padding: 20px 18px;
-    }
-    .recent-empty-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: #f5f5f5;
-      margin-bottom: 6px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .recent-empty-desc {
-      font-size: 12px;
-      line-height: 1.55;
-      color: #a5a5c7;
-      margin-bottom: 14px;
-    }
-    .recent-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 10px;
-      background: rgba(237, 255, 69, 0.12);
-      border: 1px solid rgba(237, 255, 69, 0.45);
-      color: #edff45;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    /* Banner Premium Exclusive */
-    .premium-banner {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 18px;
-      border-radius: 14px;
-      background: linear-gradient(135deg, rgba(23, 24, 52, 0.92), rgba(0, 0, 100, 0.55));
-      border: 1px solid rgba(237, 255, 69, 0.4);
-      text-decoration: none;
-      margin-bottom: 30px;
-    }
-    .premium-icon-box {
-      flex-shrink: 0;
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 1px solid rgba(237, 255, 69, 0.5);
-      background: rgba(237, 255, 69, 0.1);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .premium-icon-box svg { width: 24px; height: 24px; stroke: #edff45; fill: none; stroke-width: 1.8; }
-    .premium-banner h3 {
-      font-family: 'Oswald', sans-serif;
-      font-size: 18px;
-      letter-spacing: 0.06em;
-      color: #edff45;
-      margin-bottom: 2px;
-    }
-    .premium-banner p { font-size: 12px; color: #c2c2dd; margin-bottom: 6px; }
-    .premium-banner span { font-size: 11px; font-weight: 700; color: #f5f5f5; }
-
-    /* Footer + Scroll Top */
-    .kc-footer {
-      border-top: 1px solid rgba(245, 245, 245, 0.1);
-      padding-top: 22px;
-      margin-top: 10px;
-    }
-    .kc-footer-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    .kc-footer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 14px;
-    }
-    .kc-footer-links a {
-      font-size: 11px;
-      color: #a5a5c7;
-      text-decoration: none;
-    }
-    .kc-footer-links a:hover { color: #edff45; }
-    .kc-scroll-top {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(14, 15, 36, 0.9);
-      border: 1px solid rgba(237, 255, 69, 0.35);
-      color: #edff45;
-      font-size: 16px;
-      cursor: pointer;
-    }
-
-    /* Bottom Navigation Bar (Mobile & Tablet) */
-    .kc-bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 900;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      background: rgba(10, 11, 26, 0.96);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(237, 255, 69, 0.22);
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    }
-    @media (min-width: 1024px) { .kc-bottom-nav { display: none; } }
-
-    .kc-bnav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      color: #a5a5c7;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 8px;
-    }
-    .kc-bnav-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; }
-    .kc-bnav-item.is-active {
-      background: rgba(237, 255, 69, 0.14);
-      color: #edff45;
-    }
-  </style>
+  <link rel="stylesheet" href="assets/style.css" />
 </head>
 <body>
+
+  <!-- SITE PASSWORD GATE (INTRO GIF -> BAR PASSWORD) -->
+  <div class="site-gate" id="siteGate">
+    <div class="site-gate-intro" id="siteGateIntro">
+      <img src="https://www.image2url.com/r2/default/gifs/1798488666274-72146c65-b208-4878-89ff-97da5e72a701.gif" alt="HYDEA Intro" />
+    </div>
+
+    <div class="site-gate-inner is-waiting" id="siteGateForm">
+      <div class="site-gate-brand">hydea<br>last of <em>kitty</em></div>
+      <p class="site-gate-text">Situs ini dilindungi password. Masukkan password untuk melanjutkan.</p>
+      <input type="password" class="site-gate-input" id="sitePwInput" placeholder="Masukkan password..." autocomplete="off" />
+      <button type="button" class="site-gate-btn" id="sitePwBtn">Buka</button>
+      <div class="site-gate-error" id="sitePwError"></div>
+    </div>
+  </div>
+
   <div class="hermes-shell">
     <header class="hermes-topbar">
-      <button type="button" class="icon-btn" id="menuOpenBtn" aria-label="Buka menu">
-        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
-
-      <a href="index.html" class="hermes-brand">hydea <em>kitty</em></a>
-
-      <div class="topbar-icon-group">
-        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Notifikasi">
-          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <a href="cari.html" class="icon-btn" aria-label="Buka Pencarian">
+        <svg viewBox="0 0 24 24"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="14" y2="17"></line></svg>
+      </a>
+      <a href="index.html" class="hermes-brand">hydea<br>last of <em>kitty</em></a>
+      <div class="topbar-actions">
+        <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Channel Resmi">
+          <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
         </a>
-        <a href="cari.html" class="icon-btn" aria-label="Cari game">
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <a href="cari.html" class="icon-btn" aria-label="Cari Game">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><line x1="20" y1="20" x2="16.2" y2="16.2"></line></svg>
         </a>
       </div>
     </header>
 
     <main class="hermes-main">
-      <!-- 1. LIST GAME -->
-      <section class="kc-section" id="topGames">
-        <div class="kc-head">
+      <section class="hermes-section">
+        <div class="section-head">
           <div>
-            <h2 class="kc-title">List Game</h2>
-            <p class="kc-sub">Jelajahi game terbaru dari hydea last of kitty</p>
+            <div class="section-kicker">No. 001 — KATALOG</div>
+            <h1 class="section-title">List Game</h1>
+            <p class="section-sub" id="totalSub">Jelajahi koleksi terbaru hydea.</p>
           </div>
-          <a href="cari.html" class="kc-pill">Lihat Semua ›</a>
+          <a href="cari.html" class="section-pill-link">Lihat Semua</a>
         </div>
-        <div class="kc-row" id="listGameRow"></div>
+        <div class="card-row" id="latestRow"></div>
       </section>
 
-      <!-- 2. GAME DIPERBARUI -->
-      <section class="kc-section">
-        <div class="kc-head">
+      <section class="hermes-section" id="tlSection">
+        <div class="section-head">
           <div>
-            <h2 class="kc-title">Game Diperbarui</h2>
-            <p class="kc-sub">Perbaikan dan versi terbaru, dari yang paling baru.</p>
+            <h2 class="section-title">TL Indonesia</h2>
+            <p class="section-sub" id="tlSub">Sudah diterjemahkan ke bahasa Indonesia.</p>
           </div>
-          <a href="cari.html" class="kc-pill">Lihat Semua ›</a>
+          <a href="cari.html?tl=1" class="section-pill-link">Lihat Semua</a>
         </div>
-        <div class="kc-row" id="updatedRow"></div>
+        <div class="card-row" id="tlRow"></div>
       </section>
 
-      <!-- 3. BARU KAMU BUKA -->
-      <section class="kc-section">
-        <div class="kc-head">
+      <section class="hermes-section">
+        <div class="section-head">
           <div>
-            <h2 class="kc-title">Baru Kamu Buka</h2>
-            <p class="kc-sub">Temukan lagi game yang baru kamu kunjungi.</p>
+            <h2 class="section-title">Semua Game</h2>
+            <p class="section-sub">Klik kartu untuk membuka detail dan link akses.</p>
           </div>
-          <a href="cari.html" class="kc-pill">Lihat Semua ›</a>
         </div>
-        <div id="recentWrap"></div>
+        <div class="card-grid" id="allGrid"></div>
       </section>
-
-      <!-- 4. BANNER PREMIUM EXCLUSIVE -->
-      <a href="https://trakteer.id/" target="_blank" rel="noopener noreferrer" class="premium-banner">
-        <div class="premium-icon-box">
-          <svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7z"/></svg>
-        </div>
-        <div>
-          <h3>PREMIUM EXCLUSIVE</h3>
-          <p>Dukung admin &amp; lihat akses koleksi pilihan hydea.</p>
-          <span>Lihat Koleksi ›</span>
-        </div>
-      </a>
-
-      <!-- FOOTER -->
-      <footer class="kc-footer">
-        <div class="kc-footer-top">
-          <a href="index.html" class="hermes-brand">hydea <em>kitty</em></a>
-          <button type="button" class="kc-scroll-top" id="scrollTopBtn" aria-label="Ke atas">↑</button>
-        </div>
-        <div class="kc-footer-links">
-          <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer">Request Game</a>
-          <a href="https://whatsapp.com/channel/0029VbEN26C1dAw9WSQqkh3o" target="_blank" rel="noopener noreferrer">Bantuan</a>
-          <a href="cara.html#gratis">Cara Download</a>
-          <a href="cari.html">Cari Game</a>
-        </div>
-        <div style="font-size:10px;color:rgba(245,245,245,0.45);letter-spacing:0.1em;">&copy; 2026 hydea last of kitty</div>
-      </footer>
     </main>
+
+    <footer class="hermes-footer">&copy; 2026 hydea last of kitty</footer>
   </div>
 
-  <!-- BOTTOM NAV -->
-  <nav class="kc-bottom-nav">
-    <a href="index.html" class="kc-bnav-item is-active">
-      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
-      <span>Home</span>
-    </a>
-    <a href="https://trakteer.id/" target="_blank" rel="noopener noreferrer" class="kc-bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 11H5L3 7z"/></svg>
-      <span>Premium</span>
-    </a>
-    <a href="#topGames" class="kc-bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/></svg>
-      <span>Top Game</span>
-    </a>
-    <a href="cara.html#gratis" class="kc-bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M4 14v-3a8 8 0 0 1 16 0v3"/><rect x="2" y="14" width="4" height="6" rx="1"/><rect x="18" y="14" width="4" height="6" rx="1"/></svg>
-      <span>Bantuan</span>
-    </a>
-    <a href="https://trakteer.id/" target="_blank" rel="noopener noreferrer" class="kc-bnav-item">
-      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-      <span>Donasi</span>
-    </a>
-  </nav>
-
-  <script src="assets/drawer.js?v=1"></script>
   <script>
     (function () {
-      document.getElementById('scrollTopBtn').addEventListener('click', () => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
+      const SITE_KEY = 'hydea_site_unlocked';
+      const SITE_PW = 'vl9Qx-mP2v-K7z!';
+      const INTRO_DURATION = 2600;
 
-      function saveRecent(code) {
-        if (!code) return;
-        let rec = [];
-        try { rec = JSON.parse(localStorage.getItem('hydea_recent') || '[]'); } catch (e) {}
-        rec = [code, ...rec.filter(c => c !== code)].slice(0, 10);
-        localStorage.setItem('hydea_recent', JSON.stringify(rec));
+      const gate = document.getElementById('siteGate');
+      const intro = document.getElementById('siteGateIntro');
+      const form = document.getElementById('siteGateForm');
+      const pwInput = document.getElementById('sitePwInput');
+      const pwBtn = document.getElementById('sitePwBtn');
+      const pwError = document.getElementById('sitePwError');
+
+      if (localStorage.getItem(SITE_KEY) === '1') {
+        gate.classList.add('is-hidden');
+      } else {
+        setTimeout(() => {
+          intro.classList.add('is-done');
+          form.classList.remove('is-waiting');
+          setTimeout(() => pwInput.focus(), 450);
+        }, INTRO_DURATION);
       }
 
-      function makeCard(game, footText) {
-        const key = game.code || game.slug || '';
-        const href = game.code
-          ? `game.html?code=${encodeURIComponent(game.code)}`
-          : `game.html?slug=${encodeURIComponent(game.slug || '')}`;
-        const badge = game.tl ? `<span class="kc-badge-tl">Indonesia</span>` : '';
+      function tryUnlock() {
+        if (pwInput.value === SITE_PW) {
+          localStorage.setItem(SITE_KEY, '1');
+          gate.classList.add('is-hidden');
+          pwError.textContent = '';
+        } else {
+          pwError.textContent = 'Password salah.';
+          pwInput.focus();
+        }
+      }
+      pwBtn.addEventListener('click', tryUnlock);
+      pwInput.addEventListener('keydown', e => { if (e.key === 'Enter') tryUnlock(); });
+
+      document.addEventListener('contextmenu', e => e.preventDefault());
+      document.addEventListener('dragstart', e => e.preventDefault());
+
+      function enablePopout(row) {
+        if (!row) return;
+        let ticking = false;
+
+        function updateActive() {
+          const cards = row.querySelectorAll('.card-item');
+          if (!cards.length) return;
+          const rowRect = row.getBoundingClientRect();
+          const centerX = rowRect.left + rowRect.width / 2;
+          let closest = null;
+          let minDist = Infinity;
+
+          cards.forEach(card => {
+            const rect = card.getBoundingClientRect();
+            const cardCenter = rect.left + rect.width / 2;
+            const dist = Math.abs(centerX - cardCenter);
+            if (dist < minDist) {
+              minDist = dist;
+              closest = card;
+            }
+          });
+
+          cards.forEach(c => c.classList.toggle('is-popout', c === closest));
+          ticking = false;
+        }
+
+        row.addEventListener('scroll', () => {
+          if (!ticking) {
+            requestAnimationFrame(updateActive);
+            ticking = true;
+          }
+        }, { passive: true });
+
+        setTimeout(updateActive, 80);
+      }
+
+      function cardHTML(g) {
         return `
-          <div class="kc-card-wrap">
-            <a href="${href}" class="kc-card" data-code="${key}">
-              ${badge}
-              <img src="${game.cover || ''}" alt="${game.title || ''}" loading="lazy" />
-              <div class="kc-card-overlay">
-                <div class="kc-card-title">${game.title || 'Tanpa Judul'}</div>
-                <div class="kc-card-meta-pill">Buka Game</div>
-              </div>
-            </a>
-            <div class="kc-card-foot">↻ ${footText}</div>
-          </div>
+          <a href="game.html?code=${encodeURIComponent(g.code)}" class="card-item">
+            <div class="card-watermark">HYDEA LAST OF KITTY</div>
+            <div class="card-cover-wrap">
+              ${g.tl ? '<span class="card-tl-badge">TL Indonesia</span>' : ''}
+              <img src="${g.cover}" alt="${g.title}" class="card-cover" loading="lazy" />
+            </div>
+            <div class="card-body">
+              <div class="card-title">${g.title}</div>
+              <div class="card-meta">${g.meta || ''}</div>
+            </div>
+          </a>
         `;
       }
 
       fetch('games.json')
         .then(r => r.json())
-        .then(list => {
-          if (!Array.isArray(list) || list.length === 0) return;
+        .then(games => {
+          const list = Array.isArray(games) ? games : [];
+          const reversed = list.slice().reverse();
+          const tlGames = reversed.filter(g => g.tl === true);
 
-          document.getElementById('listGameRow').innerHTML =
-            list.slice(0, 10).map(g => makeCard(g, 'Diperbarui')).join('');
+          document.getElementById('totalSub').textContent = `${list.length} game tersedia di katalog.`;
+          document.getElementById('tlSub').textContent = `${tlGames.length} game TL Indonesia siap dimainkan.`;
 
-          document.getElementById('updatedRow').innerHTML =
-            list.slice().reverse().slice(0, 10).map(g => makeCard(g, g.meta ? g.meta.split('•')[0].trim() : 'Terbaru')).join('');
+          const latestRow = document.getElementById('latestRow');
+          latestRow.innerHTML = reversed.slice(0, 12).map(cardHTML).join('');
+          enablePopout(latestRow);
 
-          // Render Baru Kamu Buka
-          const recentWrap = document.getElementById('recentWrap');
-          let rec = [];
-          try { rec = JSON.parse(localStorage.getItem('hydea_recent') || '[]'); } catch (e) {}
-          const recGames = rec.map(c => list.find(g => (g.code || g.slug) === c)).filter(Boolean);
+          document.getElementById('allGrid').innerHTML = reversed.map(cardHTML).join('');
 
-          if (recGames.length === 0) {
-            recentWrap.innerHTML = `
-              <div class="recent-empty">
-                <div class="recent-empty-title">◷ Belum ada game yang kamu buka.</div>
-                <div class="recent-empty-desc">Buka salah satu kartu game. Riwayat akan tersimpan di perangkat ini.</div>
-                <a href="cari.html" class="recent-cta">Jelajahi Game →</a>
-              </div>
-            `;
+          const tlRow = document.getElementById('tlRow');
+          if (tlGames.length > 0) {
+            tlRow.innerHTML = tlGames.slice(0, 12).map(cardHTML).join('');
+            enablePopout(tlRow);
           } else {
-            recentWrap.innerHTML = `<div class="kc-row">${recGames.map(g => makeCard(g, 'Terakhir dibuka')).join('')}</div>`;
+            document.getElementById('tlSection').style.display = 'none';
           }
-
-          document.querySelectorAll('.kc-card').forEach(el => {
-            el.addEventListener('click', () => saveRecent(el.dataset.code));
-          });
         })
-        .catch(() => {});
+        .catch(() => {
+          document.getElementById('allGrid').innerHTML = `<div class="card-empty">Gagal memuat games.json.</div>`;
+        });
     })();
   </script>
 </body>
