@@ -1,250 +1,336 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Akses Terkunci — hydea last of kitty</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --p3-navy: #020b24;
-      --p3-cyan: #00e5ff;
-      --p3-cyan-glow: rgba(0, 229, 255, 0.45);
-      --p3-white: #f2f8ff;
-      --hydea-yellow: #edff45;
-      --p3-red: #ff3b5c;
-    }
+  <title>Hydea Premium — Lock</title>
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  <!-- ============================================================
+       HARD RESET
+       ============================================================ -->
+  <script>
+    (function hardReset() {
+      try {
+        // 1. Hapus semua localStorage (token/key lama)
+        localStorage.clear();
+
+        // 2. Hapus semua sessionStorage
+        sessionStorage.clear();
+
+        // 3. Hapus semua cookie yang bisa diakses JS
+        if (document.cookie) {
+          document.cookie.split(';').forEach(function (c) {
+            document.cookie = c
+              .replace(/^ +/, '')
+              .replace(/=.*/, '=;expires=' + new Date(0).toUTCString() + ';path=/');
+          });
+        }
+
+        // 4. Hapus Cache Storage (kalau ada service worker / PWA)
+        if ('caches' in window) {
+          caches.keys().then(function (keys) {
+            keys.forEach(function (k) { caches.delete(k); });
+          }).catch(function () {});
+        }
+
+        // 5. Unregister service worker (kalau ada)
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.getRegistrations()
+            .then(function (regs) {
+              regs.forEach(function (r) { r.unregister(); });
+            })
+            .catch(function () {});
+        }
+      } catch (e) {
+        console.warn('[hardReset] error:', e);
+      }
+    })();
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
 
     html, body {
-      width: 100%;
-      height: 100%;
-      background: var(--p3-navy);
-      color: var(--p3-white);
-      font-family: 'Courier Prime', 'Courier New', monospace;
-      overflow: hidden;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    body {
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      background: #0f0f14;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      padding: 16px;
     }
 
-    .p3-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      background: url('https://www.image2url.com/r2/default/gifs/1798513190676-32da2054-ebc8-4e5f-bea9-6f6c25d21fd9.gif') center/cover no-repeat fixed #000b29;
-    }
-
-    .p3-bg::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        repeating-linear-gradient(-22deg, transparent 0px, transparent 58px, rgba(0, 229, 255, 0.06) 58px, rgba(0, 229, 255, 0.06) 60px),
-        rgba(1, 8, 24, 0.5);
-      pointer-events: none;
-    }
-
-    .p3-flash {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: var(--p3-cyan);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .p3-flash.is-on { opacity: 0.9; }
-
-    .lock-wrap {
-      position: relative;
-      z-index: 5;
+    .card {
       width: 100%;
-      max-width: 390px;
+      max-width: 380px;
+      padding: 28px 24px;
+      background: #1a1a22;
+      border: 1px solid #2a2a35;
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
     }
 
-    .p3-kicker {
-      display: inline-flex;
-      align-items: center;
-      background: var(--p3-cyan);
-      color: var(--p3-navy);
-      font-family: 'Oswald', sans-serif;
-      font-size: 11px;
+    .icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    h1 {
+      font-size: 20px;
       font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      padding: 4px 14px;
-      transform: skewX(-10deg);
-      margin-bottom: -8px;
-      margin-left: 10px;
+      margin: 0 0 6px;
+      letter-spacing: 0.2px;
+    }
+
+    p.subtitle {
+      font-size: 13px;
+      color: #8a8a99;
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+
+    .input-wrap {
       position: relative;
-      z-index: 3;
-      box-shadow: 0 0 18px var(--p3-cyan-glow);
     }
 
-    .p3-kicker span { display: inline-block; transform: skewX(10deg); }
-
-    .lock-card {
-      position: relative;
-      background: rgba(3, 14, 43, 0.88);
-      border: 2px solid var(--p3-cyan);
-      border-left: 8px solid var(--p3-cyan);
-      padding: 34px 26px 28px;
-      transform: skewX(-4deg);
-      box-shadow: 10px 12px 0 rgba(0, 229, 255, 0.16), 0 24px 50px rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-    }
-
-    .lock-card-inner { transform: skewX(4deg); text-align: center; }
-
-    .lock-brand {
-      font-family: 'Playfair Display', serif;
-      font-size: 36px;
-      font-weight: 900;
-      font-style: italic;
-      line-height: 1.05;
-      color: var(--p3-white);
-      margin-bottom: 14px;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
-    }
-
-    .lock-brand em {
-      color: var(--hydea-yellow);
-      font-style: italic;
-      text-shadow: 0 0 12px rgba(237, 255, 69, 0.65);
-    }
-
-    .lock-text {
-      font-size: 11px;
-      line-height: 1.6;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: rgba(210, 232, 255, 0.78);
-      margin-bottom: 22px;
-    }
-
-    .lock-input {
+    input#pw {
       width: 100%;
-      padding: 14px 16px;
-      background: rgba(0, 12, 36, 0.9);
-      border: 1.5px solid rgba(0, 229, 255, 0.55);
-      border-bottom: 3px solid var(--p3-cyan);
-      color: var(--p3-white);
-      font-family: 'Courier Prime', monospace;
+      padding: 12px 44px 12px 14px;
       font-size: 15px;
-      letter-spacing: 0.12em;
-      text-align: center;
+      background: #0f0f14;
+      color: #ffffff;
+      border: 1px solid #2a2a35;
+      border-radius: 8px;
       outline: none;
-      transform: skewX(-6deg);
-      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+      font-family: inherit;
     }
 
-    .lock-input:focus {
-      border-color: var(--hydea-yellow);
-      border-bottom-color: var(--hydea-yellow);
-      box-shadow: 0 0 22px rgba(0, 229, 255, 0.35);
+    input#pw:focus {
+      border-color: #6c5ce7;
     }
 
-    .lock-btn {
-      width: 100%;
-      padding: 14px 20px;
-      background: var(--p3-cyan);
-      color: var(--p3-navy);
-      border: none;
-      font-family: 'Oswald', sans-serif;
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
+    input#pw::placeholder {
+      color: #5a5a6a;
+    }
+
+    .toggle-eye {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: 0;
+      color: #8a8a99;
+      font-size: 18px;
       cursor: pointer;
-      transform: skewX(-6deg);
-      box-shadow: 4px 5px 0 rgba(237, 255, 69, 0.85);
+      padding: 6px 8px;
+      line-height: 1;
     }
 
-    .lock-btn:active {
-      transform: skewX(-6deg) translate(2px, 2px);
-      box-shadow: 2px 2px 0 var(--hydea-yellow);
+    button#btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 12px;
+      background: #6c5ce7;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+      font-family: inherit;
     }
 
-    .lock-error {
-      min-height: 18px;
+    button#btn:hover:not(:disabled) {
+      background: #5a4bd6;
+    }
+
+    button#btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .msg {
       margin-top: 14px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--p3-red);
+      font-size: 13px;
+      min-height: 20px;
+      line-height: 1.4;
+      text-align: center;
     }
 
-    .p3-footer-tag {
-      margin-top: 16px;
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(0, 229, 255, 0.55);
-      text-align: right;
-      padding-right: 6px;
+    .msg.err {
+      color: #ff6b6b;
+    }
+
+    .msg.ok {
+      color: #51cf66;
+    }
+
+    .msg.info {
+      color: #8a8a99;
+    }
+
+    .footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #2a2a35;
+      font-size: 11px;
+      color: #5a5a6a;
+      text-align: center;
+      letter-spacing: 0.3px;
     }
   </style>
 </head>
 <body>
+  <div class="card">
+    <span class="icon">🔒</span>
+    <h1>Hydea Premium</h1>
+    <p class="subtitle">Masukkan password untuk mengakses halaman ini.</p>
 
-  <div class="p3-bg"></div>
-  <div class="p3-flash" id="p3Flash"></div>
-
-  <div class="lock-wrap">
-    <div class="p3-kicker"><span>DARK HOUR // ACCESS</span></div>
-    <div class="lock-card">
-      <div class="lock-card-inner">
-        <div class="lock-brand">hydea<br>last of <em>kitty</em></div>
-        <p class="lock-text">Masukkan password untuk membuka akses katalog.</p>
-        <input type="password" class="lock-input" id="pwInput" placeholder="PASSWORD" autocomplete="off" />
-        <button type="button" class="lock-btn" id="pwBtn">Unlock</button>
-        <div class="lock-error" id="pwError"></div>
-      </div>
+    <div class="input-wrap">
+      <input
+        id="pw"
+        type="password"
+        placeholder="Password"
+        autocomplete="off"
+        autocapitalize="off"
+        autocorrect="off"
+        spellcheck="false"
+      />
+      <button id="toggleEye" class="toggle-eye" type="button" aria-label="Tampilkan password">👁</button>
     </div>
-    <div class="p3-footer-tag">HYDEA-GATE // 00:00</div>
+
+    <button id="btn" type="button">Unlock</button>
+    <div id="msg" class="msg"></div>
+
+    <div class="footer">SECURE ACCESS · HYDEA PREMIUM</div>
   </div>
 
   <script>
     (function () {
-      const SITE_KEY = 'hydea_site_unlocked';
-      const VALID_PASSWORDS = ['vl9Qx-mP2v-K7z!', 'bbs']; // Password utama + admin
+      'use strict';
 
-      const params = new URLSearchParams(window.location.search);
-      const nextUrl = params.get('next') || 'index.html';
+      // ---------------------------------------------------------
+      // KONFIGURASI ENDPOINT
+      // ---------------------------------------------------------
+      // Untuk Vercel:   '/api/check-pw'
+      const ENDPOINT = '/api/check-pw';
 
-      const p3Flash = document.getElementById('p3Flash');
-      const pwInput = document.getElementById('pwInput');
-      const pwBtn = document.getElementById('pwBtn');
-      const pwError = document.getElementById('pwError');
+      // URL tujuan setelah unlock berhasil.
+      // Ganti dengan halaman utama Anda, misal '/' atau '/dashboard.html'
+      const NEXT_URL = '/assets/game.html';
 
-      function unlock() {
-        if (VALID_PASSWORDS.includes(pwInput.value.trim())) {
-          localStorage.setItem(SITE_KEY, '1');
-          p3Flash.classList.add('is-on');
-          setTimeout(function () {
-            window.location.replace(nextUrl);
-          }, 260);
+      // ---------------------------------------------------------
+      // ELEMEN
+      // ---------------------------------------------------------
+      const $pw        = document.getElementById('pw');
+      const $btn       = document.getElementById('btn');
+      const $msg       = document.getElementById('msg');
+      const $toggleEye = document.getElementById('toggleEye');
+
+      // ---------------------------------------------------------
+      // TOGGLE EYE (tampilkan/sembunyikan password)
+      // ---------------------------------------------------------
+      $toggleEye.addEventListener('click', function () {
+        if ($pw.type === 'password') {
+          $pw.type = 'text';
+          $toggleEye.textContent = '🙈';
         } else {
-          pwError.textContent = 'ACCESS DENIED — PASSWORD SALAH';
-          pwInput.focus();
+          $pw.type = 'password';
+          $toggleEye.textContent = '👁';
+        }
+        $pw.focus();
+      });
+
+      // ---------------------------------------------------------
+      // SET MESSAGE
+      // ---------------------------------------------------------
+      function setMsg(text, type) {
+        $msg.textContent = text;
+        $msg.className = 'msg' + (type ? ' ' + type : '');
+      }
+
+      // ---------------------------------------------------------
+      // UNLOCK
+      // ---------------------------------------------------------
+      async function unlock() {
+        const pw = $pw.value.trim();
+
+        if (!pw) {
+          setMsg('Masukkan password dulu.', 'err');
+          $pw.focus();
+          return;
+        }
+
+        $btn.disabled = true;
+        setMsg('Memeriksa...', 'info');
+
+        try {
+          const res = await fetch(ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pw: pw })
+          });
+
+          let data = {};
+          try { data = await res.json(); } catch (_) {}
+
+          if (!res.ok || !data.ok) {
+            setMsg('❌ Password salah.', 'err');
+            $pw.value = '';
+            $pw.focus();
+            $btn.disabled = false;
+            return;
+          }
+
+          // Berhasil → simpan token sementara
+          if (data.key) {
+            try {
+              localStorage.setItem('hydea_token', data.key);
+              // Simpan juga waktu kadaluarsa (ms)
+              const parts = String(data.key).split('-');
+              if (parts.length >= 2 && /^\d+$/.test(parts[1])) {
+                localStorage.setItem('hydea_token_exp', parts[1]);
+              }
+            } catch (_) {}
+          }
+
+          setMsg('✅ Berhasil! Mengalihkan...', 'ok');
+
+          setTimeout(function () {
+            window.location.href = NEXT_URL;
+          }, 500);
+
+        } catch (err) {
+          console.error('[unlock] error:', err);
+          setMsg('⚠️ Gagal terhubung ke server. Coba lagi.', 'err');
+          $btn.disabled = false;
         }
       }
 
-      pwBtn.addEventListener('click', unlock);
-      pwInput.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') unlock();
+      // ---------------------------------------------------------
+      // EVENT LISTENERS
+      // ---------------------------------------------------------
+      $btn.addEventListener('click', unlock);
+      $pw.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          unlock();
+        }
       });
 
-      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      // Focus otomatis saat halaman dibuka
+      setTimeout(function () { $pw.focus(); }, 100);
     })();
   </script>
 </body>
