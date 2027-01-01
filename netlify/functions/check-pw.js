@@ -1,74 +1,31 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
-// HARUS SAMA dengan SECRET di generate-key.js
-const SECRET = 'HYDEA-RAHASIA-2026';
-const ADMIN_PASSWORD = 'bbs';
+const SECRET = process.env.HYDEA_SECRET;
+const ADMIN_PASSWORD = process.env.HYDEA_PASSWORD;
 
-export async function handler(event) {
+export const handler = async (event) => {
   if (event.httpMethod !== 'POST') {
-    return { statusCode: 405, body: 'Method Not Allowed' };
+    return { statusCode: 405, body: JSON.stringify({ ok: false }) };
   }
 
-  try {
-    const { password } = JSON.parse(event.body || '{}');
-    const val = (password || '').trim();
+  let body = {};
+  try { body = JSON.parse(event.body || '{}'); } catch {}
 
-    if (!val) {
-      return {
-        statusCode: 400,
-        body: JSON.stringify({ ok: false, error: 'Masukkan password terlebih dahulu' })
-      };
-    }
-
-    // 1. Cek password admin permanen
-    if (val === ADMIN_PASSWORD) {
-      return {
-        statusCode: 200,
-        body: JSON.stringify({ ok: true })
-      };
-    }
-
-    // 2. Cek format key 5 menit: HYDEA-<timestamp>-<sig>
-    const parts = val.split('-');
-    if (parts.length !== 3 || parts[0] !== 'HYDEA') {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ ok: false, error: 'Key salah atau format tidak valid' })
-      };
-    }
-
-    const expiresAt = Number(parts[1]);
-    const sig = parts[2];
-
-    const expectedSig = crypto
-      .createHmac('sha256', SECRET)
-      .update(String(expiresAt))
-      .digest('hex')
-      .slice(0, 8)
-      .toUpperCase();
-
-    if (sig !== expectedSig) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ ok: false, error: 'Key tidak valid' })
-      };
-    }
-
-    if (Date.now() > expiresAt) {
-      return {
-        statusCode: 401,
-        body: JSON.stringify({ ok: false, error: 'Key sudah kedaluwarsa (lewat 5 menit)' })
-      };
-    }
-
-    return {
-      statusCode: 200,
-      body: JSON.stringify({ ok: true })
-    };
-  } catch (err) {
-    return {
-      statusCode: 500,
-      body: JSON.stringify({ ok: false, error: 'Server error' })
-    };
+  const { pw } = body;
+  if (typeof pw !== 'string' || !pw) {
+    return { statusCode: 400, body: JSON.stringify({ ok: false }) };
   }
-}
+
+  if (pw !== ADMIN_PASSWORD) {
+    return { statusCode: 401, body: JSON.stringify({ ok: false }) };
+  }
+
+  const expiresAt = Date.now() + 1000 * 60 * 30;
+  const payload = `HYDEA-${expiresAt}`;
+  const sig = crypto.createHmac('sha256', SECRET).update(payload).digest('hex');
+
+  return {
+    statusCode: 200,
+    body: JSON.stringify({ ok: true, key: `${payload}-${sig}` })
+  };
+};
