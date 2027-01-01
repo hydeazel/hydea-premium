@@ -1,50 +1,27 @@
-import crypto from 'crypto';
+import crypto from 'node:crypto';
 
-const SECRET = 'HYDEA-RAHASIA-2026';
-const ADMIN_PASSWORD = 'bbs';
+const SECRET = process.env.HYDEA_SECRET;
+const ADMIN_PASSWORD = process.env.HYDEA_PASSWORD;
 
-export default function handler(req, res) {
+export default async function handler(req, res) {
   if (req.method !== 'POST') {
-    return res.status(405).json({ ok: false, error: 'Method Not Allowed' });
+    return res.status(405).json({ ok: false });
   }
 
-  try {
-    const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});
-    const val = (body.password || '').trim();
-
-    if (!val) {
-      return res.status(400).json({ ok: false, error: 'Masukkan password terlebih dahulu' });
-    }
-
-    if (val === ADMIN_PASSWORD) {
-      return res.status(200).json({ ok: true });
-    }
-
-    const parts = val.split('-');
-    if (parts.length !== 3 || parts[0] !== 'HYDEA') {
-      return res.status(401).json({ ok: false, error: 'Key salah atau format tidak valid' });
-    }
-
-    const expiresAt = Number(parts[1]);
-    const sig = parts[2];
-
-    const expectedSig = crypto
-      .createHmac('sha256', SECRET)
-      .update(String(expiresAt))
-      .digest('hex')
-      .slice(0, 8)
-      .toUpperCase();
-
-    if (sig !== expectedSig) {
-      return res.status(401).json({ ok: false, error: 'Key tidak valid' });
-    }
-
-    if (Date.now() > expiresAt) {
-      return res.status(401).json({ ok: false, error: 'Key sudah kedaluwarsa (lewat 5 menit)' });
-    }
-
-    return res.status(200).json({ ok: true });
-  } catch (err) {
-    return res.status(500).json({ ok: false, error: 'Server error' });
+  const { pw } = req.body || {};
+  if (typeof pw !== 'string' || !pw) {
+    return res.status(400).json({ ok: false });
   }
+
+  // Bandingkan password
+  if (pw !== ADMIN_PASSWORD) {
+    return res.status(401).json({ ok: false });
+  }
+
+  // Generate key sementara (30 menit)
+  const expiresAt = Date.now() + 1000 * 60 * 30;
+  const payload = `HYDEA-${expiresAt}`;
+  const sig = crypto.createHmac('sha256', SECRET).update(payload).digest('hex');
+
+  return res.status(200).json({ ok: true, key: `${payload}-${sig}` });
 }
