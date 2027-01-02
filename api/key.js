@@ -1,27 +1,20 @@
-import crypto from 'node:crypto';
-
-const SECRET = (process.env.HYDEA_SECRET || '').trim();
-const KEY_TTL_MS = 5 * 60 * 1000;
-
 export default function handler(req, res) {
-  const expiresAt = Date.now() + KEY_TTL_MS;
-  const sig = crypto
-    .createHmac('sha256', SECRET)
-    .update(String(expiresAt))
-    .digest('hex')
-    .slice(0, 8)
-    .toUpperCase();
+  res.setHeader('Access-Control-Allow-Origin', '*');
+  res.setHeader('Cache-Control', 'no-store');
 
-  const key = `HYDEA-${expiresAt}-${sig}`;
+  if (req.method !== 'GET') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.status(200).send(`
-<!DOCTYPE html>
-<html><head><title>DARK HOUR // HYDEA KEY</title></head>
-<body>
-<h1>HYDEA KEY</h1>
-<p>${key}</p>
-<p>Berlaku 5 menit.</p>
-</body></html>
-  `);
+  const secret = process.env.HYDEA_SECRET;
+  if (!secret) {
+    return res.status(500).json({ error: 'HYDEA_SECRET not set' });
+  }
+
+  // key sederhana: base64url dari secret + timestamp
+  // cukup untuk token situs ini, bukan untuk signing berat
+  const payload = `${secret}|${Date.now()}`;
+  const key = Buffer.from(payload).toString('base64url');
+
+  return res.status(200).json({ key, exp: Date.now() + 1000 * 60 * 60 * 24 });
 }
