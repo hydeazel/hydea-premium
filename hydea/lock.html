@@ -3,335 +3,140 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hydea Premium — Lock</title>
-
-  <!-- ============================================================
-       HARD RESET
-       ============================================================ -->
-  <script>
-    (function hardReset() {
-      try {
-        // 1. Hapus semua localStorage (token/key lama)
-        localStorage.clear();
-
-        // 2. Hapus semua sessionStorage
-        sessionStorage.clear();
-
-        // 3. Hapus semua cookie yang bisa diakses JS
-        if (document.cookie) {
-          document.cookie.split(';').forEach(function (c) {
-            document.cookie = c
-              .replace(/^ +/, '')
-              .replace(/=.*/, '=;expires=' + new Date(0).toUTCString() + ';path=/');
-          });
-        }
-
-        // 4. Hapus Cache Storage (kalau ada service worker / PWA)
-        if ('caches' in window) {
-          caches.keys().then(function (keys) {
-            keys.forEach(function (k) { caches.delete(k); });
-          }).catch(function () {});
-        }
-
-        // 5. Unregister service worker (kalau ada)
-        if ('serviceWorker' in navigator) {
-          navigator.serviceWorker.getRegistrations()
-            .then(function (regs) {
-              regs.forEach(function (r) { r.unregister(); });
-            })
-            .catch(function () {});
-        }
-      } catch (e) {
-        console.warn('[hardReset] error:', e);
-      }
-    })();
-  </script>
-
+  <title>Locked — hydea last of kitty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Oswald:wght@500;700&family=Playfair+Display:ital,wght@0,700;0,900;1,900&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
+    :root{
+      --bg:#0000f2; --neon:#edff45; --white:#f5f5f5; --muted:#A5A5C7;
+      --mono:'Courier Prime',monospace; --display:'Playfair Display',serif;
     }
-
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0f0f14;
-      color: #ffffff;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                   "Helvetica Neue", Arial, sans-serif;
-      padding: 16px;
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{height:100%}
+    body{
+      background:#000 radial-gradient(circle at 50% 30%,rgba(237,255,69,.06),transparent 55%);
+      color:var(--white); font-family:var(--mono);
+      min-height:100vh; display:flex; align-items:center; justify-content:center;
+      padding:24px; -webkit-font-smoothing:antialiased;
     }
-
-    .card {
-      width: 100%;
-      max-width: 380px;
-      padding: 28px 24px;
-      background: #1a1a22;
-      border: 1px solid #2a2a35;
-      border-radius: 14px;
-      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+    .pw-inner{max-width:380px;width:100%;text-align:center}
+    .pw-brand{
+      font-family:var(--display); font-style:italic; font-weight:900;
+      font-size:36px; line-height:1.05; color:var(--white);
+      margin-bottom:24px;
+      text-shadow:0 4px 30px rgba(0,0,0,.8);
     }
-
-    .icon {
-      font-size: 32px;
-      margin-bottom: 8px;
-      display: block;
+    .pw-brand em{
+      color:var(--neon);
+      text-shadow:0 0 12px rgba(237,255,69,.7), 0 0 30px rgba(237,255,69,.35);
+      animation:pw-glow 3s ease-in-out infinite alternate;
     }
-
-    h1 {
-      font-size: 20px;
-      font-weight: 700;
-      margin: 0 0 6px;
-      letter-spacing: 0.2px;
+    @keyframes pw-glow{
+      0%{text-shadow:0 0 8px rgba(237,255,69,.4),0 0 15px rgba(237,255,69,.1)}
+      100%{text-shadow:0 0 15px rgba(237,255,69,.8),0 0 30px rgba(237,255,69,.4)}
     }
-
-    p.subtitle {
-      font-size: 13px;
-      color: #8a8a99;
-      margin: 0 0 22px;
-      line-height: 1.5;
+    .pw-label{
+      font-size:11px; letter-spacing:.2em; text-transform:uppercase;
+      color:rgba(245,245,245,.6); margin-bottom:14px; font-weight:700;
     }
-
-    .input-wrap {
-      position: relative;
+    .pw-input{
+      width:100%; padding:14px 16px;
+      background:rgba(0,0,30,.85); border:1px solid rgba(237,255,69,.4);
+      color:var(--white); font-family:var(--mono); font-size:14px;
+      outline:none; margin-bottom:12px;
+      transition:border-color .2s ease;
     }
-
-    input#pw {
-      width: 100%;
-      padding: 12px 44px 12px 14px;
-      font-size: 15px;
-      background: #0f0f14;
-      color: #ffffff;
-      border: 1px solid #2a2a35;
-      border-radius: 8px;
-      outline: none;
-      transition: border-color 0.15s ease;
-      font-family: inherit;
+    .pw-input:focus{border-color:var(--neon)}
+    .pw-btn{
+      width:100%; padding:14px 22px;
+      background:var(--neon); color:var(--bg);
+      border:2px solid var(--neon);
+      font-family:var(--mono); font-size:13px; font-weight:700;
+      letter-spacing:.15em; text-transform:uppercase;
+      cursor:pointer; transition:all .2s ease;
     }
-
-    input#pw:focus {
-      border-color: #6c5ce7;
+    .pw-btn:hover:not(:disabled){background:#f2ff7a}
+    .pw-btn:disabled{opacity:.5;cursor:not-allowed}
+    .pw-err{
+      color:#ff5a5a; font-size:11px; letter-spacing:.1em;
+      margin-top:12px; text-transform:uppercase;
+      display:none;
     }
-
-    input#pw::placeholder {
-      color: #5a5a6a;
-    }
-
-    .toggle-eye {
-      position: absolute;
-      right: 8px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: transparent;
-      border: 0;
-      color: #8a8a99;
-      font-size: 18px;
-      cursor: pointer;
-      padding: 6px 8px;
-      line-height: 1;
-    }
-
-    button#btn {
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px;
-      background: #6c5ce7;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      border: 0;
-      border-radius: 8px;
-      cursor: pointer;
-      transition: background 0.15s ease, opacity 0.15s ease;
-      font-family: inherit;
-    }
-
-    button#btn:hover:not(:disabled) {
-      background: #5a4bd6;
-    }
-
-    button#btn:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .msg {
-      margin-top: 14px;
-      font-size: 13px;
-      min-height: 20px;
-      line-height: 1.4;
-      text-align: center;
-    }
-
-    .msg.err {
-      color: #ff6b6b;
-    }
-
-    .msg.ok {
-      color: #51cf66;
-    }
-
-    .msg.info {
-      color: #8a8a99;
-    }
-
-    .footer {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid #2a2a35;
-      font-size: 11px;
-      color: #5a5a6a;
-      text-align: center;
-      letter-spacing: 0.3px;
+    .pw-err.show{display:block}
+    .pw-hint{
+      margin-top:16px; font-size:10px; letter-spacing:.08em;
+      color:rgba(245,245,245,.35);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <span class="icon">🔒</span>
-    <h1>Hydea Premium</h1>
-    <p class="subtitle">Masukkan password untuk mengakses halaman ini.</p>
-
-    <div class="input-wrap">
-      <input
-        id="pw"
-        type="password"
-        placeholder="Password"
-        autocomplete="off"
-        autocapitalize="off"
-        autocorrect="off"
-        spellcheck="false"
-      />
-      <button id="toggleEye" class="toggle-eye" type="button" aria-label="Tampilkan password">👁</button>
-    </div>
-
-    <button id="btn" type="button">Unlock</button>
-    <div id="msg" class="msg"></div>
-
-    <div class="footer">SECURE ACCESS · HYDEA PREMIUM</div>
+  <div class="pw-inner">
+    <div class="pw-brand">hydea<br>last of <em>kitty</em></div>
+    <div class="pw-label">Enter Access Password</div>
+    <input class="pw-input" id="pwInput" type="password" placeholder="Password..." autocomplete="off" />
+    <button class="pw-btn" id="pwBtn" type="button">UNLOCK</button>
+    <div class="pw-err" id="pwErr">Wrong password. Access denied.</div>
+    <div class="pw-hint">Untuk akses penuh, masukkan password yang benar.</div>
   </div>
 
   <script>
-    (function () {
-      'use strict';
+  (function () {
+    var UNLOCK_KEY = 'hydea_site_unlocked';
+    var KEY_KEY = 'hydea_access_key';
 
-      // ---------------------------------------------------------
-      // KONFIGURASI ENDPOINT
-      // ---------------------------------------------------------
-      // Untuk Vercel:   '/api/check-pw'
-      const ENDPOINT = '/api/check-pw';
+    var input = document.getElementById('pwInput');
+    var btn = document.getElementById('pwBtn');
+    var err = document.getElementById('pwErr');
 
-      // URL tujuan setelah unlock berhasil.
-      // Ganti dengan halaman utama Anda, misal '/' atau '/dashboard.html'
-      const NEXT_URL = '/assets/index.html';
+    // Kalau sudah unlock sebelumnya → langsung lempar ke home
+    if (localStorage.getItem(UNLOCK_KEY) === '1') {
+      window.location.replace('/hydea/index.html');
+      return;
+    }
 
-      // ---------------------------------------------------------
-      // ELEMEN
-      // ---------------------------------------------------------
-      const $pw        = document.getElementById('pw');
-      const $btn       = document.getElementById('btn');
-      const $msg       = document.getElementById('msg');
-      const $toggleEye = document.getElementById('toggleEye');
+    async function tryUnlock() {
+      var pw = input.value.trim();
+      if (!pw) { input.focus(); return; }
 
-      // ---------------------------------------------------------
-      // TOGGLE EYE (tampilkan/sembunyikan password)
-      // ---------------------------------------------------------
-      $toggleEye.addEventListener('click', function () {
-        if ($pw.type === 'password') {
-          $pw.type = 'text';
-          $toggleEye.textContent = '🙈';
-        } else {
-          $pw.type = 'password';
-          $toggleEye.textContent = '👁';
-        }
-        $pw.focus();
-      });
+      btn.disabled = true;
+      err.classList.remove('show');
 
-      // ---------------------------------------------------------
-      // SET MESSAGE
-      // ---------------------------------------------------------
-      function setMsg(text, type) {
-        $msg.textContent = text;
-        $msg.className = 'msg' + (type ? ' ' + type : '');
-      }
+      try {
+        var res = await fetch('/api/check-pw', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ pw: pw })
+        });
 
-      // ---------------------------------------------------------
-      // UNLOCK
-      // ---------------------------------------------------------
-      async function unlock() {
-        const pw = $pw.value.trim();
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        var data = await res.json();
 
-        if (!pw) {
-          setMsg('Masukkan password dulu.', 'err');
-          $pw.focus();
+        if (data && data.ok === true) {
+          localStorage.setItem(UNLOCK_KEY, '1');
+          if (data.key) localStorage.setItem(KEY_KEY, data.key);
+
+          // Ke halaman utama (sesuaikan kalau lokasi index beda)
+          window.location.replace('/hydea/index.html');
           return;
         }
 
-        $btn.disabled = true;
-        setMsg('Memeriksa...', 'info');
-
-        try {
-          const res = await fetch(ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ pw: pw })
-          });
-
-          let data = {};
-          try { data = await res.json(); } catch (_) {}
-
-          if (!res.ok || !data.ok) {
-            setMsg('❌ Password salah.', 'err');
-            $pw.value = '';
-            $pw.focus();
-            $btn.disabled = false;
-            return;
-          }
-
-          // Berhasil → simpan token sementara
-          if (data.key) {
-            try {
-              localStorage.setItem('hydea_token', data.key);
-              // Simpan juga waktu kadaluarsa (ms)
-              const parts = String(data.key).split('-');
-              if (parts.length >= 2 && /^\d+$/.test(parts[1])) {
-                localStorage.setItem('hydea_token_exp', parts[1]);
-              }
-            } catch (_) {}
-          }
-
-          setMsg('✅ Berhasil! Mengalihkan...', 'ok');
-
-          setTimeout(function () {
-            window.location.href = NEXT_URL;
-          }, 500);
-
-        } catch (err) {
-          console.error('[unlock] error:', err);
-          setMsg('⚠️ Gagal terhubung ke server. Coba lagi.', 'err');
-          $btn.disabled = false;
-        }
+        // Password salah
+        err.classList.add('show');
+        input.value = '';
+        input.focus();
+      } catch (e) {
+        err.textContent = 'Error: ' + (e.message || 'network');
+        err.classList.add('show');
+      } finally {
+        btn.disabled = false;
       }
+    }
 
-      // ---------------------------------------------------------
-      // EVENT LISTENERS
-      // ---------------------------------------------------------
-      $btn.addEventListener('click', unlock);
-      $pw.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter') {
-          e.preventDefault();
-          unlock();
-        }
-      });
-
-      // Focus otomatis saat halaman dibuka
-      setTimeout(function () { $pw.focus(); }, 100);
-    })();
+    btn.addEventListener('click', tryUnlock);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') tryUnlock();
+    });
+    input.focus();
+  })();
   </script>
 </body>
 </html>
